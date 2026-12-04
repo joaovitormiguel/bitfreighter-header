@@ -1,0 +1,9 @@
+/* The office: four rooms, four phones, one road out front. Positions are in office.js. */
+#trucks { position: absolute; inset: 0; }
+.ring path { fill: none; stroke: var(--pale); stroke-width: 2.4; stroke-linecap: round; }
+.tick { fill: none; stroke: var(--green); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 900px) and (orientation: portrait) {
+  .hero { height: calc(90vw + 210px); min-height: 0; }
+}
+@media (max-width: 460px) { .hero { height: calc(90vw + 268px); } }

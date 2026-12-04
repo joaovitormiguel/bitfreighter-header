@@ -1,0 +1,113 @@
+/* Shared by the plug-in scenes (night road, office, conveyor): the painted stage, the plug and socket
+   in the bottom-left corner, the hand that plugs it back in, and the small labels. See power.js. */
+.headline { font-size: clamp(34px, 4.4vw, 62px); }
+
+.stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1600px;
+  height: 900px;
+  transform-origin: 0 0;
+  z-index: 1;
+}
+.plate { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage svg.fx { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+/* the top melts into the page, goes dark behind the headline, and the floor sinks into shadow */
+.plate-fade {
+  position: absolute;
+  inset: -2px -2px -2px -2px;
+  background:
+    linear-gradient(#040604 0%, rgba(4, 6, 4, 0.6) 14%, rgba(4, 6, 4, 0) 36%),
+    radial-gradient(ellipse 50% 44% at 12% 6%, rgba(4, 6, 4, 0.9), rgba(4, 6, 4, 0) 100%),
+    linear-gradient(rgba(4, 6, 4, 0) 80%, rgba(4, 6, 4, 0.72) 93%, #040604 100%);
+  pointer-events: none;
+}
+
+/* lights out: a dark wash over one lit part of the plate, lifted when the power is on */
+.dark {
+  position: absolute;
+  background: rgb(9, 20, 17);
+  mix-blend-mode: multiply;
+  opacity: 0.93;
+  transition: opacity 0.22s ease;
+  pointer-events: none;
+}
+.dark.lit { opacity: 0; }
+
+.truck { position: absolute; left: 0; top: 0; height: auto; pointer-events: none; }
+.figure { position: absolute; left: 0; top: 0; height: auto; pointer-events: none; opacity: 0; }
+.peek { position: absolute; overflow: hidden; pointer-events: none; }
+
+/* small labels pinned to the plate */
+.tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 4;
+  padding: 4px 7px;
+  background: rgba(4, 6, 4, 0.82);
+  border: 1px solid var(--line);
+  font: 700 10.5px/1 "Mulish", system-ui, sans-serif;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.7);
+  transform: translate(-50%, -100%);
+  transition: color 0.3s ease, border-color 0.3s ease;
+  pointer-events: none;
+}
+.tag.open { color: var(--green); border-color: rgba(63, 216, 0, 0.6); }
+
+/* ---------- the plug ---------- */
+.pw-plug, .pw-socket, .pw-arm { position: absolute; left: 0; top: 0; height: auto; pointer-events: none; }
+.pw-plug {
+  z-index: 5;
+  -webkit-mask-image: linear-gradient(to right, transparent 2%, #000 30%);
+  mask-image: linear-gradient(to right, transparent 2%, #000 30%);
+}
+.pw-socket {
+  z-index: 6;
+  -webkit-mask-image: linear-gradient(#000 52%, transparent 88%);
+  mask-image: linear-gradient(#000 52%, transparent 88%);
+}
+.pw-glow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 4;
+  width: 220px;
+  height: 220px;
+  margin: -110px 0 0 -110px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(63, 216, 0, 0.5), rgba(63, 216, 0, 0));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.hero.on .pw-glow { opacity: 1; }
+.pw-spark { position: absolute; left: 0; top: 0; z-index: 7; width: 120px; height: 120px; margin: -60px 0 0 -60px; opacity: 0; pointer-events: none; }
+.pw-spark path { fill: none; stroke: var(--green); stroke-width: 3; stroke-linecap: round; }
+/* somebody keeps plugging it back in */
+.pw-arm { z-index: 9; opacity: 0; filter: brightness(0.82) saturate(0.92); }
+
+.hot { cursor: pointer; }
+.chip.flash { animation: flash 0.7s ease-out; }
+@keyframes flash { 0% { border-color: #fff; } 100% { border-color: var(--line); } }
+#c-bf { min-width: 190px; }
+#c-bf .l { color: var(--green); }
+#c-bf[data-tone="wait"] { border-style: dashed; }
+#c-bf[data-tone="wait"] .l { color: #fff; }
+
+/* the plug owns the bottom-left corner, so the hint and the counters sit under the headline */
+.status, .hint { bottom: auto; right: auto; left: var(--pad); background: rgba(4, 6, 4, 0.72); }
+.status { top: var(--under, 190px); }
+.hint { top: calc(var(--under, 190px) + 44px); }
+@media (max-width: 560px) { .hint { top: var(--under, 150px); } }
+
+@media (max-width: 720px) {
+  .tag { font-size: 9px; padding: 3px 5px; }
+  #c-bf { min-width: 0; padding: 8px 11px 9px 10px; }
+  #c-bf .t { font-size: 12.5px; }
+  #c-bf .m { font-size: 11.5px; }
+}

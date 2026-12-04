@@ -1,0 +1,24 @@
+/* The conveyor: three desks, three lamps, one belt and a trailer at the door. Positions are in conveyor.js. */
+#boxes { position: absolute; inset: 0; z-index: 2; }
+#trucks { position: absolute; inset: 0; z-index: 3; }
+.dark.cone { border-radius: 40px; filter: blur(16px); opacity: 0.97; }
+.dark.cone.lit { opacity: 0; }
+.box { position: absolute; left: 0; top: 0; width: 76px; transition: filter 0.3s ease; }
+.box img { display: block; width: 100%; height: auto; }
+.hero:not(.on) .box { filter: brightness(0.5); }
+.box i {
+  position: absolute;
+  bottom: 8px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 1.5px #0b100f, 0 0 8px rgba(63, 216, 0, 0.7);
+  animation: pop 0.3s ease-out;
+}
+@keyframes pop { 0% { transform: scale(0); } 70% { transform: scale(1.5); } 100% { transform: scale(1); } }
+
+@media (max-width: 900px) and (orientation: portrait) {
+  .hero { height: calc(61vw + 260px); min-height: 0; }
+}
+@media (max-width: 460px) { .hero { height: calc(61vw + 300px); } }
