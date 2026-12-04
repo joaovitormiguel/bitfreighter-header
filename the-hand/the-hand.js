@@ -114,7 +114,7 @@
 
   // ---------- left arm: the plug ----------
   // (fx, fy) is where the front face of the plug body is. Plugged means flush with the socket face.
-  const plug = { state: "free", fx: 0, fy: 0, armed: true, lock: 0, autoAt: 900, sway: 0 };
+  const plug = { state: "free", fx: 0, fy: 0, armed: false, lock: 0, autoAt: 4600, sway: 0 }; // starts unplugged, so the first truck has to wait
   async function plugIn() {
     if (plug.state !== "free") return;
     plug.state = "moving";
@@ -129,7 +129,7 @@
     plug.state = "free"; plug.armed = false;
     plug.lock = now + 550;
     plug.autoAt = now + (ptr.touch ? 3500 : 7000);
-    setChip(cEdi, { t: "Unplugged", m: "Nothing moves", off: true });
+    setChip(cEdi, { t: "Waiting on a human", m: "0 users online", off: true });
   }
   function movePlug() {
     if (plug.state === "plugged") { plug.fx = G.sx; plug.fy = G.sy; }
@@ -224,63 +224,90 @@
   }
 
   // ---------- trucks ----------
-  const trucks = new Set();
+  // Trucks queue on the road. Slot 0 is under the hand; the rest wait bumper to bumper behind it.
+  const trucks = new Set(), queue = [];
+  const GAP = TRUCK.w + 26;
   const stopX = () => G.px - TRUCK.mid;
+  let newest = null, lastSpawn = 0, frameMs = 16;
   function makeTruck() {
     const el = document.createElement("img");
     el.className = "truck"; el.src = "assets/truck.webp"; el.alt = ""; el.draggable = false;
     trucksEl.appendChild(el);
-    const t = { el, x: -TRUCK.w - 40, last: -TRUCK.w - 40, vx: 0, parked: false };
-    trucks.add(t);
+    const t = { el, x: -TRUCK.w - 40, last: 0, vx: 0, parked: false, leaving: false, ahead: trucks.has(newest) ? newest : null };
+    if (t.ahead) t.x = Math.min(t.x, t.ahead.x - GAP);
+    t.last = t.x;
+    trucks.add(t); queue.push(t); newest = t; lastSpawn = now;
     return t;
   }
   function moveTruck(t) {
-    if (t.parked) t.x = stopX();
+    if (!t.leaving) {
+      const slot = stopX() - queue.indexOf(t) * GAP;
+      if (t.ahead && !trucks.has(t.ahead)) t.ahead = null;
+      const target = t.ahead ? Math.min(slot, t.ahead.x - GAP) : slot;
+      const d = target - t.x;
+      if (RM || Math.abs(d) < 0.6) t.x = target;
+      else t.x += clamp(d * (1 - Math.exp(-frameMs / 260)), -frameMs, frameMs);
+      t.parked = Math.abs(slot - t.x) < 1;
+    }
     t.vx = t.x - t.last; t.last = t.x;
-    const idle = t.parked && !RM ? Math.sin(now / 55) * 0.4 : 0;
+    const idle = t.parked && !RM ? Math.sin(now / 55 + t.x) * 0.4 : 0;
     t.el.style.transform = `translate3d(${t.x}px, ${ROAD_Y - TRUCK.h + 2.6 + idle}px, 0)`;
+  }
+  // A new truck turns up when the road is clear. With the plug out they keep coming and pile up.
+  function traffic() {
+    if (!started) return;
+    const stuck = plug.state !== "plugged";
+    if (queue.length === 0 || (stuck && queue.length < 4 && now - lastSpawn > 2500)) makeTruck();
+    const waiting = stuck ? queue.length : Math.max(0, queue.length - 1);
+    if (waiting !== shownWaiting) {
+      shownWaiting = waiting;
+      $("#s-waiting").textContent = waiting;
+      if (stuck) setChip(cEdi, { t: "Waiting on a human", m: waiting ? `${waiting} truck${waiting > 1 ? "s" : ""} in line · 0 users online` : "0 users online", off: true });
+    }
   }
 
   // ---------- the loop: price it, tender it, send it ----------
-  let n = 0, inHand = null;
+  let n = 0, inHand = null, started = false, shownWaiting = 0;
+  const rush = () => (queue.length > 1 && plug.state === "plugged" ? 0.55 : 1); // clear a backlog faster
   async function run() {
     await wait(500);
     inHand = makeTag(LOADS[n++ % LOADS.length]);
+    started = true;
     for (;;) {
-      const t = makeTruck();
-      const from = t.x;
-      await tween(2300, (e) => { t.x = lerp(from, stopX(), e); }, easeOut);
-      t.parked = true;
+      await until(() => queue.length > 0 && queue[0].parked);
+      const t = queue[0];
+      let p = rush();
 
       // quoting: the hand comes down and hangs the price on it
       hand.busy = true;
-      await wait(220);
-      await tween(520, (e) => { hand.low = e; });
+      await wait(220 * p);
+      await tween(520 * p, (e) => { hand.low = e; });
       const tag = inHand; inHand = null;
       tag.truck = t; tag.slack = STRING - STRING_ON; tag.ang = 0;
       tween(220, (e) => { tag.slack = (STRING - STRING_ON) * (1 - e); }, easeIn);
       bump("priced");
       setChip(cQuote, { t: `${usd(tag.price)} all-in`, m: `${tag.load[0]} → ${tag.load[1]} · 9 seconds` });
-      await wait(180);
-      await tween(480, (e) => { hand.low = 1 - e; });
+      await wait(180 * p);
+      await tween(480 * p, (e) => { hand.low = 1 - e; });
       hand.busy = false;
       inHand = makeTag(LOADS[n++ % LOADS.length]);
 
       // EDI: the tender only gets through while the plug is in
       await until(() => plug.state === "plugged");
-      await pulse(true);
+      p = rush();
+      await pulse(true, 750 * p);
       sparkle("edi");
       bump("accepted");
       setChip(cEdi, { t: "Tender accepted · EDI 990", m: "1 second later" });
-      pulse(false);
-      await wait(380);
+      pulse(false, 750 * p);
+      await wait(380 * p);
 
-      // and the truck goes
-      t.parked = false;
+      // and the truck goes; the next one in line pulls up behind it
+      queue.shift();
+      t.leaving = true; t.parked = false;
       const x0 = t.x;
-      await tween(1900, (e) => { t.x = lerp(x0, G.VW + 120, e); }, easeIn);
-      t.el.remove(); tag.el.remove(); trucks.delete(t); tags.delete(tag);
-      await wait(250);
+      tween(1900 * (p < 1 ? 0.7 : 1), (e) => { t.x = lerp(x0, G.VW + 120, e); }, easeIn)
+        .then(() => { t.el.remove(); tag.el.remove(); trucks.delete(t); tags.delete(tag); });
     }
   }
   hHand.addEventListener("click", () => {
@@ -297,7 +324,8 @@
   function tick(dt) {
     now += dt;
     for (const job of [...jobs]) job();
-    movePlug(); moveHand();
+    frameMs = dt;
+    movePlug(); moveHand(); traffic();
     for (const t of trucks) moveTruck(t);
     for (const tag of tags) moveTag(tag);
 

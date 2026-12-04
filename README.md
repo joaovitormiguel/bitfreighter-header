@@ -5,7 +5,8 @@ Staging ground for Bitfreighter homepage header options. Each option is a workin
 | Option | Folder | Idea |
 | --- | --- | --- |
 | 01 Night yard | `night-yard/` | The office works the night on its own: requests get priced, tenders get accepted over EDI, the truck leaves. |
-| 02 The hand | `the-hand/` | One hand holds the EDI connection, the other prices every truck. Pull the plug and the freight stops. |
+| 02 The hand | `the-hand/` | One hand holds the EDI connection, the other prices every truck. Pull the plug and the trucks line up, waiting on a human. |
+| 03 The mountain | `mountain/` | The shipper is on one side of a mountain and your office on the other. With nobody on the summit every message waits on a human; with Bitfreighter there, quotes and EDI cross on their own and the trucks move. |
 
 `index.html` lists the options. `shared/` holds the nav, base styles and logo that every option uses.
 
@@ -29,4 +30,4 @@ Then open http://localhost:4173.
 
 - Lanes, prices and times are placeholders.
 - The art is painted in layers (a background plate plus cut-out sprites) so the pages can move things without 3D.
-- Each page exposes a small test hook (`__yard.step(ms)`, `__hand.step(ms)`) that runs the sequence forward without waiting.
+- Each page exposes a small test hook (`__yard.step(ms)`, `__hand.step(ms)`, `__mountain.step(ms)`) that runs the sequence forward without waiting.

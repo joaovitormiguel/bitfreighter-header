@@ -1,0 +1,145 @@
+/* The mountain: shipper on the left, your office on the right, Bitfreighter on the summit.
+   Stage space is 1600 x 900 and matches the painted plate. */
+.headline { font-size: clamp(34px, 4.7vw, 68px); }
+
+.stage, .fg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1600px;
+  height: 900px;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.stage { z-index: 1; }
+.fg { z-index: 2; pointer-events: none; }
+
+.plate { position: absolute; inset: 0; width: 100%; height: 100%; display: block; filter: brightness(0.82) contrast(1.06); }
+/* the sky melts into the page and goes dark behind the headline */
+.plate-fade {
+  position: absolute;
+  inset: -2px 0 0 0;
+  background:
+    linear-gradient(#040604 0%, rgba(4, 6, 4, 0.55) 16%, rgba(4, 6, 4, 0) 42%),
+    radial-gradient(ellipse 52% 46% at 14% 6%, rgba(4, 6, 4, 0.9), rgba(4, 6, 4, 0) 100%);
+  pointer-events: none;
+}
+
+.wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.wire {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.6);
+  stroke-width: 1.6;
+  stroke-dasharray: 3 8;
+  stroke-linecap: round;
+  transition: opacity 0.4s ease;
+}
+.stage.away #w-right { opacity: 0.3; }
+.node { fill: #fff; }
+.node.green { fill: var(--green); }
+.node-ring { fill: rgba(4, 6, 4, 0.55); stroke: rgba(255, 255, 255, 0.55); stroke-width: 1.2; }
+.node-ring.green { stroke: var(--green); }
+
+.pkt .core, .bead .core { fill: #fff; }
+.pkt .halo { fill: #fff; opacity: 0.22; }
+.pkt.quote .core, .pkt.quote .halo { fill: var(--green); }
+.pkt.edi .core, .pkt.edi .halo, .bead.edi .core { fill: var(--pale); }
+.bead .core { stroke: #040604; stroke-width: 1.5; }
+.bead { animation: wait 1.6s ease-in-out infinite; }
+@keyframes wait { 50% { opacity: 0.45; } }
+.ring { fill: none; stroke: var(--pale); stroke-width: 1.5; }
+
+/* the figure on the summit; it drops out of sight behind the peak */
+.perch {
+  position: absolute;
+  left: 782px;
+  top: 126px;
+  width: 36px;
+  height: 64px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.perch img {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  display: block;
+  transform: translateY(108%);
+  transition: transform 0.5s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.perch.up img { transform: translateY(0); }
+
+.glow {
+  position: absolute;
+  left: 800px;
+  top: 160px;
+  width: 230px;
+  height: 230px;
+  margin: -115px 0 0 -115px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(63, 216, 0, 0.75), rgba(63, 216, 0, 0));
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+}
+.glow[data-tone="edi"] { background: radial-gradient(closest-side, rgba(232, 245, 160, 0.75), rgba(232, 245, 160, 0)); }
+.glow.go { animation: glow 1s ease-out; }
+@keyframes glow { 0% { opacity: 0; transform: scale(0.5); } 22% { opacity: 1; } 100% { opacity: 0; transform: scale(1.15); } }
+
+.truck {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 236px;
+  height: auto;
+  filter: brightness(0.96) saturate(0.92);
+  pointer-events: none;
+}
+
+.fg img { position: absolute; display: block; }
+.pine-l { left: -120px; bottom: -150px; height: 330px; }
+.pine-r { right: -120px; bottom: -160px; height: 360px; }
+
+.snow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+
+.chip.flash { animation: flash 0.7s ease-out; }
+@keyframes flash { 0% { border-color: #fff; } 100% { border-color: var(--line); } }
+#c-mid { min-width: 226px; }
+#c-mid[data-tone="wait"] .l { color: #fff; }
+#c-mid[data-tone="wait"] { border-style: dashed; }
+
+.tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 6;
+  padding: 3px 6px;
+  background: rgba(4, 6, 4, 0.86);
+  font: 700 10.5px/1.2 "Mulish", system-ui, sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+  pointer-events: none;
+}
+.tag[data-tone="quote"] { color: var(--green); }
+.tag[data-tone="edi"] { color: var(--pale); }
+
+/* the road belongs to the trucks, so the hint and the counters move up under the headline */
+.status, .hint { bottom: auto; right: auto; left: var(--pad); background: rgba(4, 6, 4, 0.72); }
+.status { top: var(--under, 200px); }
+.hint { top: calc(var(--under, 200px) + 44px); }
+@media (max-width: 1100px) { .status .wide { display: none; } }
+@media (max-width: 560px) { .hint { top: var(--under, 160px); } }
+
+@media (max-width: 900px) and (orientation: portrait) {
+  .hero { height: calc(62vw + 256px); min-height: 0; }
+}
+@media (max-width: 720px) {
+  #c-ship, #c-you, #p-ship, #p-you { display: none; }
+  .chip { padding: 8px 11px 9px 10px; }
+  .chip .l { font-size: 9.5px; }
+  .chip .t { font-size: 12.5px; margin-top: 2px; }
+  .chip .m { font-size: 11.5px; margin-top: 2px; }
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>The mountain · Bitfreighter header</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;800&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="mountain.css">
+</head>
+<body>
+  <header class="nav" data-root=".."></header>
+
+  <section class="hero" id="hero" aria-label="A shipper on one side of a mountain, your office on the other, and Bitfreighter on the summit passing everything across">
+    <div class="stage" id="stage">
+      <img class="plate" src="assets/plate.jpg" alt="A night scene: a shipper's warehouse on the left, a small office with one lit window on the right, and a steep snowy mountain between them. A road runs along the bottom." draggable="false">
+      <div class="plate-fade"></div>
+      <div class="glow" id="glow"></div>
+      <div class="perch"><img id="figure" src="assets/figure.webp" alt="" draggable="false"></div>
+      <svg class="wires" viewBox="0 0 1600 900" aria-hidden="true">
+        <path class="wire" id="w-left" d="M350 648 Q 560 300 792 152"/>
+        <path class="wire" id="w-right" d="M808 152 Q 1040 300 1438 648"/>
+        <g id="rings"></g>
+        <circle class="node-ring" cx="350" cy="648" r="9"/>
+        <circle class="node" cx="350" cy="648" r="3.5"/>
+        <circle class="node-ring green" cx="1438" cy="648" r="9"/>
+        <circle class="node green" cx="1438" cy="648" r="3.5"/>
+        <g id="beads"></g>
+        <g id="packets"></g>
+      </svg>
+      <div id="trucks"></div>
+    </div>
+    <div class="fg" id="fg" aria-hidden="true">
+      <img class="pine-l" src="assets/pines-left.webp" alt="" draggable="false">
+      <img class="pine-r" src="assets/pines-right.webp" alt="" draggable="false">
+    </div>
+    <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+
+    <h1 class="headline">WE DO EDI.<br>WE DO QUOTING.</h1>
+
+    <button class="hot" id="h-ship" aria-label="Send a rate request from the shipper"></button>
+    <button class="hot" id="h-office" aria-label="Check your office"></button>
+    <button class="hot" id="h-peak" aria-label="Send Bitfreighter away, or bring it back"></button>
+
+    <div class="pin" id="p-ship"></div>
+    <div class="chip" id="c-ship"><div class="l">Shipper</div><div class="t"></div><div class="m"></div></div>
+    <div class="pin" id="p-you"></div>
+    <div class="chip" id="c-you"><div class="l">Your TMS</div><div class="t"></div><div class="m"></div></div>
+    <div class="chip" id="c-mid"><div class="l"></div><div class="t"></div><div class="m"></div></div>
+    <div class="chip" id="c-info"><div class="l"></div><div class="t"></div><div class="m"></div></div>
+
+    <div class="hint">Click the summit. See what waits.</div>
+    <div class="status" aria-live="off">
+      <b id="s-clock">10:00 PM</b><i>·</i><span>0 users online</span>
+      <i class="wide">·</i><span class="wide"><b id="s-priced">0</b> priced</span>
+      <i class="wide">·</i><span class="wide"><b id="s-accepted">0</b> accepted</span>
+      <i class="wide">·</i><span class="wide"><b id="s-waiting">0</b> waiting</span>
+    </div>
+  </section>
+
+  <p class="note">Header option 3 · The mountain. Working prototype: lanes, prices and times are placeholders. <a href="../">All options</a> · <a href="../night-yard/">Night yard</a> · <a href="../the-hand/">The hand</a></p>
+
+  <script src="../shared/nav.js"></script>
+  <script src="mountain.js"></script>
+</body>
+</html>
