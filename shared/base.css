@@ -165,3 +165,8 @@ a { color: inherit; }
   .status { display: none; }
   .chip .t { font-size: 13px; }
 }
+
+/* where a painted plate stops short of the side of a very wide screen (see edges.js) */
+.edge { position: absolute; top: 0; bottom: 0; z-index: 3; display: none; pointer-events: none; }
+.edge-l { left: 0; background: linear-gradient(90deg, var(--bg) calc(100% - var(--f, 120px)), rgba(4, 6, 4, 0)); }
+.edge-r { right: 0; background: linear-gradient(270deg, var(--bg) calc(100% - var(--f, 120px)), rgba(4, 6, 4, 0)); }

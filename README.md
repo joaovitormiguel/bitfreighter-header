@@ -32,6 +32,7 @@ Then open http://localhost:4173.
 
 ## Notes
 
+- On very wide windows the painted scenes stop growing before their top and bottom get cropped, and their sides fade into the page (`shared/edges.js`).
 - Lanes, prices and times are placeholders.
 - The art is painted in layers (a background plate plus cut-out sprites) so the pages can move things without 3D.
 - Each page exposes a small test hook (`__yard.step(ms)`, `__hand.step(ms)`, `__mountain.step(ms)`, `__connector.step(ms)`, and `__bf.step(ms)` on options 05 to 07) that runs the sequence forward without waiting.

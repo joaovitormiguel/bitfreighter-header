@@ -71,6 +71,7 @@
   let run = 0;
   BF.start({
     cx: 828, minW: 1330, floor: 70,
+    subject: { left: 225, top: 335, block: true }, align: "right",
     scene: {
       layout() {
         GATES.forEach((g, i) => {

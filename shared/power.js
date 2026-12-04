@@ -52,18 +52,32 @@ window.BF = (() => {
     return e;
   };
 
+  let edges = () => {};
   function layout() {
     const r = hero.getBoundingClientRect();
     const W = r.width, H = r.height;
-    // Wide heroes are covered by the plate. Tall ones show the part that matters, with a strip
-    // of floor left underneath for the plug.
+    // Tall heroes show the part that matters, with a strip of floor underneath for the plug.
+    // Wide ones are covered by the plate, until covering would push the picture's subject under
+    // the headline or off the top: from there the plate stops growing and its sides fade out.
     const narrow = W / H < 1.3;
-    const s = narrow ? W / opts.minW : Math.max(W / 1600, H / 900);
-    Object.assign(view, {
-      W, H, s, narrow,
-      tx: narrow ? W / 2 - opts.cx * s : clamp(W / 2 - 800 * s, W - 1600 * s, 0),
-      ty: narrow ? H - (opts.floor || 64) - 900 * s : H - 900 * s + (opts.drop || 0) * s,
-    });
+    let s, tx, ty;
+    if (narrow) {
+      s = W / opts.minW; tx = W / 2 - opts.cx * s; ty = H - (opts.floor || 64) - 900 * s;
+    } else {
+      const c = opts.subject || { left: 0, top: 0 };          // where the subject starts on the plate
+      const headR = h1.offsetLeft + h1.offsetWidth + 44;       // the headline block, in hero pixels
+      const headB = h1.offsetTop + h1.offsetHeight + (c.block ? 110 : 14); // block: the counters and hint too
+      const below = (H - headB) / (900 - c.top);               // the subject clears the headline from below
+      const beside = Math.min((W - headR) / (1600 - c.left), (H - 24) / (900 - c.top + 40)); // or from the side
+      s = Math.min(Math.max(W / 1600, H / 900), Math.max(below, beside));
+      const w = 1600 * s;
+      if (w >= W) tx = clamp(W / 2 - 800 * s, W - w, 0);
+      else if (opts.align === "right") tx = W - w;
+      else tx = Math.min(W - w, Math.max((W - w) / 2, beside > below ? headR - c.left * s : 0));
+      ty = H - 900 * s + (opts.drop || 0) * s;
+    }
+    Object.assign(view, { W, H, s, narrow, tx, ty });
+    edges(tx, tx + 1600 * s, W);
     E.stage.style.transform = `translate3d(${view.tx}px, ${view.ty}px, 0) scale(${s})`;
     view.under = Math.round(h1.offsetTop + h1.offsetHeight + 18);
     hero.style.setProperty("--under", view.under + "px");
@@ -176,6 +190,7 @@ window.BF = (() => {
   function start(o) {
     opts = o; scene = o.scene;
     hero = document.querySelector("#hero"); h1 = hero.querySelector(".headline");
+    if (window.BFedges) edges = BFedges(hero);
     E.stage = document.querySelector("#stage");
     E.clock = document.querySelector("#s-clock"); E.waiting = document.querySelector("#s-waiting");
     E.glow = make("div", "pw-glow");

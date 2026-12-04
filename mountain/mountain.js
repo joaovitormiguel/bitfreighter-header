@@ -61,15 +61,21 @@
   const view = { s: 1, tx: 0, ty: 0, px: 0, py: 0, W: 0, H: 0 };
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
   const snow = { el: $("#snow"), ctx: null, flakes: [], dpr: 1 };
+  const edges = BFedges(hero);
   function fit() {
     const r = hero.getBoundingClientRect();
     view.W = r.width; view.H = r.height;
     // Wide heroes are covered by the plate. Tall ones keep both buildings in view instead
     // and sit the plate at the bottom, under the headline.
-    const s = Math.max(view.W / SW, Math.min(view.H / SH, view.W / 1420)) * 1.05;
+    // On very wide screens covering would crop the summit, so the plate stops growing there
+    // (summit to road is about 860 units) and its sides fade into the page.
+    const s = Math.min(Math.max(view.W / SW, Math.min(view.H / SH, view.W / 1420)) * 1.05, view.H / 860);
     const m = 14;
     view.s = s;
-    view.tx = clamp(view.W * 0.5 - 800 * s, view.W - SW * s + m, -m);
+    view.tx = SW * s < view.W + 2 * m
+      ? (view.W - SW * s) / 2
+      : clamp(view.W * 0.5 - 800 * s, view.W - SW * s + m, -m);
+    edges(view.tx, view.tx + SW * s, view.W);
     view.ty = SH * s <= view.H + 2 * m
       ? view.H - SH * s * 0.985
       : clamp(view.H - 886 * s, view.H - SH * s + m, -m); // keep the road in view

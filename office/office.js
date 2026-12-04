@@ -65,6 +65,7 @@
   let run = 0;
   BF.start({
     cx: 800, minW: 1010, floor: 64,
+    subject: { left: 500, top: 190 },
     scene: {
       layout() {
         ROOMS.forEach((r, i) => {

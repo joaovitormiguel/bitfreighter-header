@@ -101,6 +101,7 @@
   let run = 0;
   BF.start({
     cx: 850, minW: 1500, floor: 70,
+    subject: { left: 360, top: 195 }, align: "right",
     scene: {
       layout() {
         DESKS.forEach((x, i) => {
