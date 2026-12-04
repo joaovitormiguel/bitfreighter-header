@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>The connector · Bitfreighter header</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;800&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="connector.css">
+</head>
+<body>
+  <header class="nav" data-root=".."></header>
+
+  <section class="hero" id="hero" aria-label="A circuit between the shipper and your TMS. Four steps each need a human. With Bitfreighter plugged in, all four run on their own.">
+    <svg class="circuit" id="circuit" aria-hidden="true">
+      <g id="static"></g>
+      <g id="pulses"></g>
+    </svg>
+    <div id="trucks"></div>
+    <img class="arm" id="arm" src="assets/arm.webp" alt="" draggable="false">
+
+    <h1 class="headline">WE DO EDI.<br>WE DO QUOTING.</h1>
+
+    <div class="tlabel" id="t-ship">Shipper</div>
+    <div class="tlabel right" id="t-you">Your TMS</div>
+    <div class="glabel" data-lane="0">Quote</div>
+    <div class="glabel" data-lane="1">Accept</div>
+    <div class="glabel" data-lane="2">Update</div>
+    <div class="glabel" data-lane="3">Invoice</div>
+
+    <button class="hot" id="h-plug" aria-label="Unplug Bitfreighter, or plug it back in"></button>
+    <div class="chip" id="c-bf" data-tone="wait"><div class="l">Bitfreighter</div><div class="t"></div><div class="m"></div></div>
+
+    <div class="hint">Pull the plug. See what stops.</div>
+    <div class="status" aria-live="off">
+      <b id="s-clock">2:00 AM</b><i>·</i><span>0 users online</span>
+      <i class="wide">·</i><span class="wide"><b id="s-waiting">0</b> waiting</span>
+    </div>
+  </section>
+
+  <p class="note">Header option 4 · The connector. Working prototype: steps and timings are placeholders. <a href="../">All options</a> · <a href="../night-yard/">Night yard</a> · <a href="../the-hand/">The hand</a> · <a href="../mountain/">The mountain</a></p>
+
+  <script src="../shared/nav.js"></script>
+  <script src="connector.js"></script>
+</body>
+</html>
