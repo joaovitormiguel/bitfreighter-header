@@ -1,0 +1,167 @@
+/* Shared by every header option: page reset, nav, hero shell, chips, hint pill. */
+:root {
+  --bg: #040604;
+  --green: #3fd800;
+  --pale: #e8f5a0;
+  --sub: #8e968e;
+  --line: rgba(255, 255, 255, 0.22);
+  --nav-h: 88px;
+  --pad: clamp(20px, 4.4vw, 64px);
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html, body {
+  background: var(--bg);
+  color: #fff;
+  font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+/* ---------- nav ---------- */
+.nav {
+  position: relative;
+  z-index: 20;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--pad);
+  background: var(--bg);
+}
+.nav-logo img { display: block; height: 36px; width: auto; }
+.nav-links { display: flex; gap: 32px; font-size: 14px; font-weight: 500; }
+.nav-links a { display: flex; align-items: center; gap: 7px; text-decoration: none; }
+.nav-links svg { width: 9px; height: 6px; }
+.nav-actions { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 500; }
+.nav-actions a { text-decoration: none; }
+.btn {
+  background: var(--green);
+  color: var(--bg);
+  font-weight: 600;
+  padding: 11px 18px;
+  border-radius: 0;
+}
+
+/* ---------- hero shell ---------- */
+.hero {
+  position: relative;
+  height: calc(min(100svh, 1000px) - var(--nav-h));
+  min-height: 540px;
+  overflow: hidden;
+  background: var(--bg);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.headline {
+  position: absolute;
+  z-index: 5;
+  left: var(--pad);
+  top: clamp(26px, 5vh, 52px);
+  font-size: clamp(38px, 5.9vw, 84px);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  pointer-events: none;
+}
+
+/* ---------- product chips ---------- */
+.chip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 7;
+  padding: 11px 16px 12px 14px;
+  background: rgba(8, 11, 8, 0.94);
+  border: 1px solid var(--line);
+  font-family: "Mulish", system-ui, sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+.chip.on { opacity: 1; }
+.chip .l { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sub); }
+.chip .t { margin-top: 3px; font-size: 14px; font-weight: 600; color: #fff; }
+.chip .m { margin-top: 3px; font-size: 12.5px; color: var(--sub); }
+.chip[data-tone="quote"] .l { color: var(--green); }
+.chip[data-tone="edi"] .l { color: var(--pale); }
+.pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 6;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.35);
+  transform-origin: 0 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+.pin.on { opacity: 1; }
+
+/* ---------- small fixed UI ---------- */
+.hint, .status {
+  position: absolute;
+  z-index: 8;
+  bottom: clamp(16px, 3.4vh, 32px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 8px 12px;
+  background: rgba(4, 6, 4, 0.88);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+}
+.hint { left: var(--pad); }
+.hint::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+}
+.status {
+  right: var(--pad);
+  gap: 10px;
+  font-family: "Mulish", system-ui, sans-serif;
+  font-weight: 400;
+  color: var(--sub);
+  font-variant-numeric: tabular-nums;
+}
+.status b { font-weight: 600; color: #fff; }
+.status i { font-style: normal; opacity: 0.5; }
+
+.note {
+  padding: 18px var(--pad) 28px;
+  font-size: 13px;
+  color: #5e665e;
+}
+.note a { color: var(--sub); }
+
+.hot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 6;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-origin: 0 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.hot:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+@media (max-width: 860px) {
+  .nav-links { display: none; }
+  .status .wide { display: none; }
+}
+@media (max-width: 560px) {
+  .status { display: none; }
+  .chip .t { font-size: 13px; }
+}
