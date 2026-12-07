@@ -91,11 +91,13 @@ body.on #c-glow { opacity: 0.24; }
   pointer-events: none;
 }
 .headline {
-  font-size: clamp(38px, 5.9vw, 84px);
+  font-size: clamp(60px, 8vw, 124px);
   font-weight: 800;
-  line-height: 0.92;
-  letter-spacing: -0.02em;
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
 }
+.headline span { color: var(--green); }
 .lede {
   margin-top: clamp(16px, 2.4vh, 26px);
   max-width: 25em;
@@ -340,6 +342,7 @@ body.on .switch button { background: none; border-color: var(--line); color: #ff
   :root { --nav-h: 72px; }
   .nav-links { display: none; }
   .hero { height: auto; min-height: max(600px, calc(100svh - var(--nav-h))); }
+  .headline { font-size: clamp(32px, 10.4vw, 96px); }
   .lede { max-width: 21em; }
   .step {
     display: block;

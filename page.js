@@ -18,7 +18,7 @@
   const CABLE = [[178, 47], [220, 58], [236, 99], [211, 141], [158, 167], [106, 202]]; // the painted cable's centre line
   const CORD_W = 27;
 
-  const page = $("#page"), hero = $("#hero"), art = $("#art"), hText = $("#h-text");
+  const page = $("#page"), hero = $("#hero"), art = $("#art"), hText = $("#h-text"), headline = $("#headline");
   const arm = $("#arm"), socket = $("#socket"), glow = $("#glow"), spark = $("#spark");
   const chip = $("#c-main"), hot = $("#h-plug"), follow = $("#follow"), hint = $("#hint");
   const svg = $("#cord"), leadsEl = $("#c-leads"), nodesEl = $("#c-nodes"), pulsesEl = $("#c-pulses");
@@ -73,7 +73,9 @@
     const k = G.k;
     G.sx = Math.min((ARM.faceX - 60) * k, W * (G.narrow ? 0.6 : 0.52));
     const textBottom = hText.offsetTop + hText.offsetHeight;
-    G.sy = G.narrow ? Math.max(H * 0.55, textBottom + 300 * k + 24) : Math.max(H * 0.57, 250 * k);
+    // on short windows the big headline reaches down to the chip above the socket: keep them apart
+    const headBottom = hText.offsetTop + headline.offsetHeight;
+    G.sy = G.narrow ? Math.max(H * 0.55, textBottom + 300 * k + 24) : Math.max(H * 0.57, headBottom + chip.offsetHeight + 64 * k + 14);
     G.sy = Math.min(G.sy, H - 250 * k);
     G.cw = clamp(CORD_W * k * 0.92, 9, 26);
 
