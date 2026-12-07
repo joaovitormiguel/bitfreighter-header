@@ -162,44 +162,42 @@ body.on .art .glow { opacity: 1; }
 .hot:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 
 /* ---------- product chips ---------- */
-.st {
+.chip, .st {
   padding: 11px 16px 12px 14px;
   background: rgba(8, 11, 8, 0.94);
   border: 1px dashed var(--line);
   font-family: "Mulish", system-ui, sans-serif;
   transition: border-color 0.3s ease;
 }
-.st .l { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sub); transition: color 0.3s ease; }
-.st .t { margin-top: 3px; font-size: 14.5px; font-weight: 600; color: #fff; }
+.chip .l, .st .l { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sub); transition: color 0.3s ease; }
+.chip .t, .st .t { margin-top: 3px; font-size: 14.5px; font-weight: 600; color: #fff; }
 .st .m { margin-top: 3px; font-size: 12.5px; color: var(--sub); }
-.step.live .st, .end.live .tally { border-style: solid; border-color: rgba(63, 216, 0, 0.6); }
-.step.live .st .l { color: var(--green); }
+.chip { position: absolute; left: 0; top: 0; z-index: 7; min-width: 150px; white-space: nowrap; pointer-events: none; }
+body.on .chip, .step.live .st, .end.live .tally { border-style: solid; border-color: rgba(63, 216, 0, 0.6); }
+body.on .chip .l, .step.live .st .l { color: var(--green); }
 .flash { animation: flash 0.7s ease-out; }
 @keyframes flash { 0% { border-color: #fff; } }
 
-/* the two plain labels by the socket: its state, and what you can do about it */
-.status, .hint {
+.hint {
   position: absolute;
   left: 0;
   top: 0;
   z-index: 7;
-  white-space: nowrap;
-  pointer-events: none;
-}
-.status {
   display: flex;
   align-items: center;
-  gap: 9px;
-  font: 700 12px/1 "Mulish", system-ui, sans-serif;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--sub);
-  transition: color 0.3s ease;
+  gap: 8px;
+  padding: 8px 14px 8px 12px;
+  background: rgba(4, 6, 4, 0.88);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.88);
+  pointer-events: none;
 }
-.status::before { content: ""; width: 8px; height: 8px; border: 1.5px solid var(--sub); transition: background 0.3s ease, border-color 0.3s ease; }
-body.on .status { color: var(--green); }
-body.on .status::before { background: var(--green); border-color: var(--green); }
-.hint { font-size: 15px; font-weight: 600; line-height: 1; color: #fff; }
+.hint::before { content: ""; width: 7px; height: 7px; background: var(--green); animation: blink 1.4s steps(2, jump-none) infinite; }
+body.on .hint::before { animation: none; }
+@keyframes blink { 50% { opacity: 0.25; } }
 
 /* ---------- the six steps ---------- */
 .step {
@@ -351,8 +349,8 @@ body.on .switch button { background: none; border-color: var(--line); color: #ff
 @media (max-width: 520px) {
   .nav-logo img { height: 30px; }
   .nav-actions { gap: 14px; }
-  .status { font-size: 11px; }
-  .hint { font-size: 14px; }
+  .chip { min-width: 0; padding: 8px 12px 9px 10px; }
+  .chip .t { font-size: 13px; }
   .st .t { font-size: 13.5px; }
   .switch { font-size: 12px; }
 }
@@ -360,4 +358,5 @@ body.on .switch button { background: none; border-color: var(--line); color: #ff
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .pic img { transition: none; }
+  .hint::before { animation: none; }
 }

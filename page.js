@@ -195,14 +195,15 @@
     swLbl.textContent = on ? "Connected" : "Unplugged · waiting on a human";
     swBtn.textContent = on ? "Pull the plug" : "Plug it in";
     hint.textContent = on ? "Pull the plug" : "Plug it in";
-    chip.textContent = on ? "Connected" : "Disconnected";
+    $(".t", chip).textContent = on ? "Connected" : "Disconnected";
+    chip.classList.remove("flash"); void chip.offsetWidth; chip.classList.add("flash");
     if (!on) { lit = 0; reach = 0; }
     endH.textContent = end.dataset[on ? "onH" : "offH"];
     endP.textContent = end.dataset[on ? "onP" : "offP"];
     layoutChip();
   }
   function layoutChip() {
-    const k = G.k, cx = toPage(G.sx + SOCKET.mid * k), cy = G.sy - 70 * k;
+    const k = G.k, cx = toPage(G.sx + SOCKET.mid * k), cy = G.sy - 64 * k;
     chip.style.transform = `translate3d(${Math.round(clamp(cx - chip.offsetWidth / 2, 8, G.W - chip.offsetWidth - 8))}px, ${Math.round(cy - chip.offsetHeight)}px, 0)`;
     // the hint sits under the gap between the plug and the socket
     const hx = toPage(G.sx - 70 * k) - hint.offsetWidth / 2;
