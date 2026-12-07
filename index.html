@@ -4,110 +4,145 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Header options · Bitfreighter</title>
+  <title>Bitfreighter · homepage prototype</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;800&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="shared/base.css">
-  <style>
-    .top { display: flex; align-items: center; justify-content: space-between; height: var(--nav-h); padding: 0 var(--pad); }
-    .top img { display: block; height: 36px; }
-    .top span { font: 600 12px "Mulish", sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sub); }
-    main { padding: clamp(28px, 6vh, 72px) var(--pad) 72px; max-width: 1440px; margin: 0 auto; }
-    h1 { font-size: clamp(38px, 5.9vw, 84px); font-weight: 800; line-height: 0.92; letter-spacing: -0.02em; }
-    .lede { margin-top: 20px; max-width: 46ch; font: 400 17px/1.5 "Mulish", sans-serif; color: var(--sub); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; margin-top: clamp(32px, 6vh, 64px); }
-    .card { display: block; border: 1px solid var(--line); text-decoration: none; background: #070a07; transition: border-color 0.2s ease; }
-    .card:hover, .card:focus-visible { border-color: var(--green); outline: none; }
-    .shot { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg); }
-    .shot img { position: absolute; display: block; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
-    .shot .plate { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 60%; }
-    .card:hover .plate { transform: scale(1.04); }
-    .shot .mini { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .shot .plug { left: -22%; top: 12%; width: 62%; }
-    .shot .pinch { right: -8%; top: 16%; width: 44%; }
-    .card:hover .plug { transform: translateX(3%); }
-    .card:hover .pinch { transform: translateY(5%); }
-    .meta { display: flex; align-items: baseline; gap: 16px; padding: 20px 22px 22px; border-top: 1px solid var(--line); }
-    .num { font: 700 12px "Mulish", sans-serif; letter-spacing: 0.06em; color: var(--green); }
-    .meta h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
-    .meta p { margin-top: 6px; font: 400 14.5px/1.45 "Mulish", sans-serif; color: var(--sub); }
-    .open { margin-left: auto; align-self: center; white-space: nowrap; font-size: 14px; font-weight: 600; color: var(--bg); background: var(--green); padding: 10px 16px; }
-    @media (max-width: 560px) { .open { display: none; } }
-  </style>
+  <link rel="stylesheet" href="page.css">
 </head>
 <body>
-  <div class="top"><img src="shared/logo.png" alt="Bitfreighter"><span>Homepage header · prototypes</span></div>
-  <main>
-    <h1>HEADER OPTIONS.</h1>
-    <p class="lede">Working prototypes, not pictures. Same headline in each; what changes is how the process is shown. Open one and click around.</p>
-    <div class="grid">
-      <a class="card" href="night-yard/">
-        <div class="shot"><img class="plate" src="night-yard/assets/plate.jpg" alt=""></div>
-        <div class="meta">
-          <span class="num">01</span>
-          <div><h2>Night yard</h2><p>The office works the night on its own. Requests get priced, tenders get accepted, the truck leaves.</p></div>
-          <span class="open">Open</span>
-        </div>
-      </a>
-      <a class="card" href="the-hand/">
-        <div class="shot"><img class="plug" src="the-hand/assets/arm-plug.webp" alt=""><img class="pinch" src="the-hand/assets/arm-pinch.webp" alt=""></div>
-        <div class="meta">
-          <span class="num">02</span>
-          <div><h2>The hand</h2><p>One hand holds the EDI connection, the other prices every truck. Pull the plug and the trucks line up, waiting on a human.</p></div>
-          <span class="open">Open</span>
-        </div>
-      </a>
-      <a class="card" href="mountain/">
-        <div class="shot"><img class="plate" src="mountain/assets/plate.jpg" alt=""></div>
-        <div class="meta">
-          <span class="num">03</span>
-          <div><h2>The mountain</h2><p>Shipper on one side, your office on the other. With nobody on the summit, everything waits on a human.</p></div>
-          <span class="open">Open</span>
-        </div>
-      </a>
-      <a class="card" href="connector/">
-        <div class="shot"><svg class="mini" viewBox="0 0 400 225" aria-hidden="true"><line x1="24" x2="24" y1="52" y2="158" stroke="#fff" stroke-width="2.5"/><line x1="376" x2="376" y1="52" y2="158" stroke="#fff" stroke-width="2.5"/><line x1="96" x2="324" y1="190" y2="190" stroke="#3fd800" stroke-width="1.5"/><line x1="144" x2="144" y1="69" y2="190" stroke="#3fd800" stroke-width="1.5"/><line x1="199" x2="199" y1="99" y2="190" stroke="#3fd800" stroke-width="1.5"/><line x1="268" x2="268" y1="129" y2="190" stroke="#3fd800" stroke-width="1.5"/><line x1="324" x2="324" y1="159" y2="190" stroke="#3fd800" stroke-width="1.5"/><line x1="24" x2="138" y1="60" y2="60" stroke="rgba(255,255,255,.66)" stroke-width="1.5"/><line x1="159" x2="376" y1="60" y2="60" stroke="rgba(63,216,0,.6)" stroke-width="1.5"/><path d="M138 51 H150 A9 9 0 0 1 150 69 H138 Z" fill="#040604" stroke="#3fd800" stroke-width="1.5"/><circle cx="149" cy="60" r="2.4" fill="#3fd800"/><line x1="24" x2="193" y1="90" y2="90" stroke="rgba(255,255,255,.66)" stroke-width="1.5"/><line x1="214" x2="376" y1="90" y2="90" stroke="rgba(63,216,0,.6)" stroke-width="1.5"/><path d="M193 81 H205 A9 9 0 0 1 205 99 H193 Z" fill="#040604" stroke="#3fd800" stroke-width="1.5"/><circle cx="204" cy="90" r="2.4" fill="#3fd800"/><line x1="376" x2="274" y1="120" y2="120" stroke="rgba(255,255,255,.66)" stroke-width="1.5"/><line x1="253" x2="24" y1="120" y2="120" stroke="rgba(63,216,0,.6)" stroke-width="1.5"/><path d="M274 111 H262 A9 9 0 0 0 262 129 H274 Z" fill="#040604" stroke="#3fd800" stroke-width="1.5"/><circle cx="263" cy="120" r="2.4" fill="#3fd800"/><line x1="376" x2="330" y1="150" y2="150" stroke="rgba(255,255,255,.66)" stroke-width="1.5"/><line x1="309" x2="24" y1="150" y2="150" stroke="rgba(63,216,0,.6)" stroke-width="1.5"/><path d="M330 141 H318 A9 9 0 0 0 318 159 H330 Z" fill="#040604" stroke="#3fd800" stroke-width="1.5"/><circle cx="319" cy="150" r="2.4" fill="#3fd800"/><path d="M-6 214 C30 196 52 190 68 190" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2"/><path d="M86 184 H74 L71 187 H67 V193 H71 L74 196 H86 Z" fill="#0b0f0b" stroke="#3fd800" stroke-width="1.2"/><rect x="88" y="182" width="6" height="16" rx="1.5" fill="#0b0f0b" stroke="#3fd800" stroke-width="1.2"/></svg></div>
-        <div class="meta">
-          <span class="num">04</span>
-          <div><h2>The connector</h2><p>Four steps that each need a human, and one plug. In, everything flows. Out, everything waits.</p></div>
-          <span class="open">Open</span>
-        </div>
-      </a>
-      <a class="card" href="night-road/">
-        <div class="shot"><img class="plate" src="night-road/assets/plate.jpg" alt=""></div>
-        <div class="meta">
-          <span class="num">05</span>
-          <div><h2>The night road</h2><p>Three booths on a mountain road, nobody in them. Unplugged, every truck waits at a red light.</p></div>
-          <span class="open">Open</span>
-        </div>
-      </a>
-      <a class="card" href="office/">
-        <div class="shot"><img class="plate" src="office/assets/plate.jpg" alt=""></div>
-        <div class="meta">
-          <span class="num">06</span>
-          <div><h2>The office</h2><p>Four rooms, four jobs, nobody in. Unplugged, the phones ring in the dark and trucks line up outside.</p></div>
-          <span class="open">Open</span>
-        </div>
-      </a>
-      <a class="card" href="conveyor/">
-        <div class="shot"><img class="plate" src="conveyor/assets/plate.jpg" alt=""></div>
-        <div class="meta">
-          <span class="num">07</span>
-          <div><h2>The conveyor</h2><p>Three desks along one belt. Unplugged, boxes pile up at each desk and the trailer waits.</p></div>
-          <span class="open">Open</span>
-        </div>
-      </a>
-      <a class="card" href="drawbridges/">
-        <div class="shot"><img class="plate" src="drawbridges/assets/plate.jpg" alt=""></div>
-        <div class="meta">
-          <span class="num">08</span>
-          <div><h2>The drawbridges</h2><p>Four roads between the shipper and your office, one drawbridge each. Unplugged, every bridge is up.</p></div>
-          <span class="open">Open</span>
-        </div>
-      </a>
+  <header class="nav">
+    <a class="nav-logo" href="./" aria-label="Bitfreighter"><img src="assets/logo.png" alt="Bitfreighter"></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#">Solutions <svg viewBox="0 0 9 6" fill="none" aria-hidden="true"><path d="M1 1l3.5 3.5L8 1" stroke="currentColor" stroke-width="1.4"/></svg></a>
+      <a href="#">Partners</a>
+      <a href="#">Resources <svg viewBox="0 0 9 6" fill="none" aria-hidden="true"><path d="M1 1l3.5 3.5L8 1" stroke="currentColor" stroke-width="1.4"/></svg></a>
+      <a href="#">User Tournament</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="#">Login</a>
+      <a class="btn" href="#demo">Book a demo</a>
     </div>
+  </header>
+
+  <main class="page" id="page">
+    <!-- the cord: drawn by page.js from the socket in the hero down through every step -->
+    <svg class="cord" id="cord" aria-hidden="true">
+      <defs>
+        <linearGradient id="g-ink" gradientUnits="userSpaceOnUse" x1="0" x2="0"><stop offset="0" stop-color="#0b0e0c" stop-opacity="0"/><stop offset="1" stop-color="#0b0e0c"/></linearGradient>
+        <linearGradient id="g-body" gradientUnits="userSpaceOnUse" x1="0" x2="0"><stop offset="0" stop-color="#3a413d" stop-opacity="0"/><stop offset="1" stop-color="#3a413d"/></linearGradient>
+        <linearGradient id="g-hi" gradientUnits="userSpaceOnUse" x1="0" x2="0"><stop offset="0" stop-color="#6f7973" stop-opacity="0"/><stop offset="1" stop-color="#6f7973"/></linearGradient>
+      </defs>
+      <g id="c-leads"></g>
+      <path id="c-ink" stroke="url(#g-ink)"/>
+      <path id="c-body" stroke="url(#g-body)"/>
+      <path id="c-hi" stroke="url(#g-hi)"/>
+      <path id="c-glow"/>
+      <path id="c-lit"/>
+      <g id="c-pulses"></g>
+      <g id="c-nodes"></g>
+    </svg>
+
+    <section class="hero" id="hero" aria-label="A hand holds a plug next to a socket. Plugged in, Bitfreighter runs every step of a load. Unplugged, each step waits on a person.">
+      <div class="h-text" id="h-text">
+        <h1 class="headline">WE DO EDI.<br>WE DO QUOTING.</h1>
+        <p class="lede">One connection between your TMS and every shipper you haul for. Everything below runs on it.</p>
+      </div>
+
+      <div class="art" id="art" aria-hidden="true">
+        <img class="socket" id="socket" src="assets/socket.webp" alt="" draggable="false">
+        <div class="glow" id="glow"></div>
+        <img class="arm" id="arm" src="assets/arm-plug.webp" alt="" draggable="false">
+        <svg class="spark" id="spark" viewBox="0 0 120 120"><path d="M60 8v20M60 92v20M12 34l18 10M90 76l18 10M12 86l18-10M90 44l18-10"/></svg>
+      </div>
+
+      <div class="chip" id="c-main" aria-live="polite">
+        <div class="l">Bitfreighter</div>
+        <div class="t">Waiting on a human</div>
+        <div class="m">0 users online</div>
+      </div>
+      <button class="hot" id="h-plug" type="button" aria-pressed="false">Plug Bitfreighter in</button>
+      <p class="hint" id="hint" aria-hidden="true">Plug it in</p>
+
+      <p class="follow" id="follow"><span>Follow the cord</span></p>
+    </section>
+
+    <section class="step pr" id="quote" data-on-t="$1,840 all-in · Denver → Salt Lake City" data-on-m="Quoted by your rules in 9 seconds" data-off-t="Waiting on a human" data-off-m="Spot load posted. Nobody has priced it yet.">
+      <div class="pic"><img src="assets/quote.webp" alt="A huge green-furred hand hangs a price tag on a small white truck." loading="lazy" draggable="false"></div>
+      <div class="txt">
+        <p class="kicker"><b>01</b> LiveQuote</p>
+        <h2>Quote it.</h2>
+        <p class="copy">Spot loads do not wait. Your rules price every load on every shipper board and send the bid before anyone has opened a tab.</p>
+        <div class="st"><div class="l">Quoting</div><div class="t"></div><div class="m"></div></div>
+      </div>
+    </section>
+
+    <section class="step pl" id="accept" data-on-t="Tender accepted · EDI 990" data-on-m="Answered by your lane rules, 1 second later" data-off-t="Waiting on a human" data-off-m="Tender sitting in an inbox. The clock is running.">
+      <div class="pic"><img src="assets/accept.webp" alt="The hand stamps a green check mark on a load tender while a small white truck waits." loading="lazy" draggable="false"></div>
+      <div class="txt">
+        <p class="kicker"><b>02</b> ShipperConnect · EDI</p>
+        <h2>Accept it.</h2>
+        <p class="copy">The shipper sends the tender. Your lane rules answer it. No inbox to watch, no award missed because someone was at lunch.</p>
+        <div class="st"><div class="l">Tender</div><div class="t"></div><div class="m"></div></div>
+      </div>
+    </section>
+
+    <section class="step pr" id="receive" data-on-t="Load built in your TMS · EDI 204" data-on-m="Straight from the shipper. 0 keystrokes." data-off-t="Waiting on a human" data-off-m="Someone is retyping this load into the TMS.">
+      <div class="pic"><img src="assets/receive.webp" alt="The hand sets the last box onto a small flatbed truck." loading="lazy" draggable="false"></div>
+      <div class="txt">
+        <p class="kicker"><b>03</b> ShipperConnect · EDI</p>
+        <h2>Receive it.</h2>
+        <p class="copy">The load builds itself in your TMS, straight from the shipper's. Nobody retypes it. Nobody finds it in an email three days later.</p>
+        <div class="st"><div class="l">Order entry</div><div class="t"></div><div class="m"></div></div>
+      </div>
+    </section>
+
+    <section class="step pl" id="update" data-on-t="Appointment set once" data-on-m="Your TMS told the customer's TMS" data-off-t="Waiting on a human" data-off-m="Appointment entered here. Still to enter over there.">
+      <div class="pic"><img src="assets/update.webp" alt="The hand sets a large clock above a small white truck at a loading dock." loading="lazy" draggable="false"></div>
+      <div class="txt">
+        <p class="kicker"><b>04</b> ShipperConnect · EDI</p>
+        <h2>Update it.</h2>
+        <p class="copy">Set the appointment once, in your own TMS. Your customer's TMS hears about it without anyone typing it a second time.</p>
+        <div class="st"><div class="l">Appointments</div><div class="t"></div><div class="m"></div></div>
+      </div>
+    </section>
+
+    <section class="step pr" id="track" data-on-t="In transit · status sent · EDI 214" data-on-m="The customer saw it before they could ask" data-off-t="Waiting on a human" data-off-m="“Where is my truck?” Third call today.">
+      <div class="pic"><img src="assets/track.webp" alt="The hand plants a green map pin behind a small white truck on a mountain road." loading="lazy" draggable="false"></div>
+      <div class="txt">
+        <p class="kicker"><b>05</b> ShipperConnect · EDI</p>
+        <h2>Track it.</h2>
+        <p class="copy">Every status your team logs reaches the customer in real time. The “where is my truck” call never gets made.</p>
+        <div class="st"><div class="l">Tracking</div><div class="t"></div><div class="m"></div></div>
+      </div>
+    </section>
+
+    <section class="step pl" id="invoice" data-on-t="Invoice delivered · EDI 210" data-on-m="In the customer's TMS, not their inbox" data-off-t="Waiting on a human" data-off-m="Invoice attached to an email. Probably.">
+      <div class="pic"><img src="assets/invoice.webp" alt="The hand posts an invoice into a glowing green slot as a small white truck drives away." loading="lazy" draggable="false"></div>
+      <div class="txt">
+        <p class="kicker"><b>06</b> ShipperConnect · EDI</p>
+        <h2>Invoice it.</h2>
+        <p class="copy">Delivered means billed. The invoice goes straight into your customer's TMS, so getting paid stops depending on an email.</p>
+        <div class="st"><div class="l">Invoicing</div><div class="t"></div><div class="m"></div></div>
+      </div>
+    </section>
+
+    <section class="end" id="demo" data-on-h="That was one load." data-on-p="Quoted, accepted, built, updated, tracked and invoiced. Nobody typed it twice." data-off-h="That load is still waiting." data-off-p="Six steps, six people to chase. Plug it back in.">
+      <p class="tally" id="tally" aria-live="polite"><b>0 of 6</b> steps running</p>
+      <h2>That load is still waiting.</h2>
+      <p class="copy">Six steps, six people to chase. Plug it back in.</p>
+      <a class="btn big" href="#" id="cta">Book a demo</a>
+    </section>
   </main>
-  <p class="note">Lanes, prices and times in the prototypes are placeholders.</p>
+
+  <div class="switch" id="switch">
+    <span class="dot"></span>
+    <span class="lbl" id="sw-lbl">Unplugged</span>
+    <button type="button" id="sw-btn">Plug it in</button>
+  </div>
+
+  <p class="note">Working prototype. Copy, loads and timings are placeholders.</p>
+
+  <script src="page.js"></script>
 </body>
 </html>
