@@ -15,12 +15,12 @@
   // Sprite measurements, in art units (1 unit = 1px when k = 1).
   const ARM = { faceX: 745.5, faceY: 409.5, prong: 47.5 };          // front face of the plug body
   const SOCKET = { faceY: 50, mid: 123, cordY: 206 };               // face = sprite's left edge; cordY = where the drawn cord takes over
-  const CABLE = [[178, 47], [220, 58], [236, 99], [211, 141], [158, 167], [106, 202]]; // the painted cable's centre line
+  const CABLE = [[178, 47], [220, 58], [236, 99], [211, 141], [158, 167], [106, 202], [84, 246], [88, 266]]; // the painted cable's centre line
   const CORD_W = 27;
 
   const page = $("#page"), hero = $("#hero"), art = $("#art"), hText = $("#h-text"), headline = $("#headline");
   const arm = $("#arm"), socket = $("#socket"), glow = $("#glow"), spark = $("#spark");
-  const chip = $("#c-main"), hot = $("#h-plug"), follow = $("#follow"), hint = $("#hint");
+  const chip = $("#c-main"), hot = $("#h-plug"), hint = $("#hint");
   const svg = $("#cord"), leadsEl = $("#c-leads"), nodesEl = $("#c-nodes"), pulsesEl = $("#c-pulses");
   const cInk = $("#c-ink"), cBody = $("#c-body"), cHi = $("#c-hi"), cGlow = $("#c-glow"), cLit = $("#c-lit");
   const end = $("#demo"), tally = $("#tally"), endH = $("#demo h2"), endP = $("#demo .copy");
@@ -77,7 +77,7 @@
     const headBottom = hText.offsetTop + headline.offsetHeight;
     G.sy = G.narrow ? Math.max(H * 0.55, textBottom + 300 * k + 24) : Math.max(H * 0.57, headBottom + chip.offsetHeight + 64 * k + 14);
     G.sy = Math.min(G.sy, H - 250 * k);
-    G.cw = clamp(CORD_W * k * 0.92, 9, 26);
+    G.cw = clamp(CORD_W * k, 10, 28);
 
     art.style.setProperty("--k", k);
     socket.style.transform = `translate3d(${G.sx}px, ${G.sy - SOCKET.faceY * k}px, 0)`;
@@ -102,7 +102,7 @@
     // The path starts on the painted cable (so the current can light it) and takes over from it lower down.
     const cab = CABLE.map(([x, y]) => ({ x: toPage(G.sx + x * k), y: G.top + G.sy + (y - SOCKET.faceY) * k }));
     const nC = cab.length;
-    const p0 = { x: (cab[nC - 2].x + cab[nC - 1].x) / 2, y: (cab[nC - 2].y + cab[nC - 1].y) / 2 };
+    const p0 = cab[nC - 1];
     const fadeY = G.top + G.sy + (SOCKET.cordY - SOCKET.faceY) * k;
     const pts = [p0];
     if (G.narrow) pts.push({ x: spine, y: G.heroBottom + 26 });
@@ -129,20 +129,15 @@
       const mx = (cab[i].x + cab[i + 1].x) / 2, my = (cab[i].y + cab[i + 1].y) / 2;
       d += ` Q${cab[i].x.toFixed(1)} ${cab[i].y.toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`;
     }
-    const slope = { x: cab[nC - 1].x - cab[nC - 2].x, y: cab[nC - 1].y - cab[nC - 2].y };
-    const sl = Math.hypot(slope.x, slope.y);
+    d += ` L${p0.x.toFixed(1)} ${p0.y.toFixed(1)}`;
     for (let i = 1; i < pts.length; i++) {
       const a = pts[i - 1], b = pts[i], dy = b.y - a.y;
-      let c1x = a.x, c1y = a.y + dy * 0.5;
-      if (i === 1) {                                     // leave the painted socket cable along its own slope
-        const len = Math.min(dy * 0.4, 110 * k);
-        c1x = a.x + slope.x / sl * len; c1y = a.y + slope.y / sl * len;
-      }
+      const c1x = a.x, c1y = a.y + dy * 0.5;
       d += ` C${c1x.toFixed(1)} ${c1y.toFixed(1)} ${b.x.toFixed(1)} ${(b.y - dy * 0.5).toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
     }
     for (const p of [cInk, cBody, cHi, cGlow, cLit]) p.setAttribute("d", d);
     cInk.setAttribute("stroke-width", cw);
-    cBody.setAttribute("stroke-width", cw - 3.5);
+    cBody.setAttribute("stroke-width", cw - 2.5);
     cHi.setAttribute("stroke-width", Math.max(1.5, cw * 0.13));
     cHi.setAttribute("transform", `translate(${(-cw * 0.2).toFixed(1)} 0)`);
     cHi.setAttribute("stroke-dasharray", [cw * 7, cw * 0.9, cw * 13, cw * 1.6, cw * 4, cw * 1.1].map((v) => v.toFixed(0)).join(" "));
@@ -184,12 +179,6 @@
     } else { endLead = endNode = null; }
     endS = L - 2;
 
-    // "Follow the cord" sits beside the cord where it leaves the hero
-    const fp = cBody.getPointAtLength(sAtY(G.heroBottom - 40));
-    const fw = follow.offsetWidth;
-    const fx = fp.x + cw + 12 + fw > W - 8 ? fp.x - cw - 12 - fw : fp.x + cw + 12;
-    follow.style.transform = `translate3d(${Math.round(fx)}px, 0, 0)`;
-
     cLit.style.strokeDasharray = cGlow.style.strokeDasharray = `${L} ${L}`;
     shownLit = -1;
   }
@@ -197,10 +186,6 @@
 
   // ---------- on / off ----------
   let on = false, lit = 0, reach = 0, shownLit = -1;
-  function setChip(t, m) {
-    $(".t", chip).textContent = t; $(".m", chip).textContent = m;
-    chip.classList.remove("flash"); void chip.offsetWidth; chip.classList.add("flash");
-  }
   function setOn(v) {
     if (on === v) return;
     on = v;
@@ -209,15 +194,15 @@
     hot.textContent = on ? "Pull the plug" : "Plug Bitfreighter in";
     swLbl.textContent = on ? "Connected" : "Unplugged · waiting on a human";
     swBtn.textContent = on ? "Pull the plug" : "Plug it in";
-    hint.textContent = on ? "Pull the plug. See what stops." : "Plug it in";
-    if (on) setChip("Connected", "Your TMS ⇄ your shippers");
-    else { setChip("Waiting on a human", "0 users online"); lit = 0; reach = 0; }
+    hint.textContent = on ? "Pull the plug" : "Plug it in";
+    chip.textContent = on ? "Connected" : "Disconnected";
+    if (!on) { lit = 0; reach = 0; }
     endH.textContent = end.dataset[on ? "onH" : "offH"];
     endP.textContent = end.dataset[on ? "onP" : "offP"];
     layoutChip();
   }
   function layoutChip() {
-    const k = G.k, cx = toPage(G.sx + SOCKET.mid * k), cy = G.sy - 64 * k;
+    const k = G.k, cx = toPage(G.sx + SOCKET.mid * k), cy = G.sy - 70 * k;
     chip.style.transform = `translate3d(${Math.round(clamp(cx - chip.offsetWidth / 2, 8, G.W - chip.offsetWidth - 8))}px, ${Math.round(cy - chip.offsetHeight)}px, 0)`;
     // the hint sits under the gap between the plug and the socket
     const hx = toPage(G.sx - 70 * k) - hint.offsetWidth / 2;
