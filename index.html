@@ -28,15 +28,9 @@
   <main class="page" id="page">
     <!-- the cord: drawn by page.js from the socket in the hero down through every step -->
     <svg class="cord" id="cord" aria-hidden="true">
-      <defs>
-        <linearGradient id="g-ink" gradientUnits="userSpaceOnUse" x1="0" x2="0"><stop offset="0" stop-color="#0b0e0c" stop-opacity="0"/><stop offset="1" stop-color="#0b0e0c"/></linearGradient>
-        <linearGradient id="g-body" gradientUnits="userSpaceOnUse" x1="0" x2="0"><stop offset="0" stop-color="#3a413d" stop-opacity="0"/><stop offset="1" stop-color="#3a413d"/></linearGradient>
-        <linearGradient id="g-hi" gradientUnits="userSpaceOnUse" x1="0" x2="0"><stop offset="0" stop-color="#6f7973" stop-opacity="0"/><stop offset="1" stop-color="#6f7973"/></linearGradient>
-      </defs>
+      <defs id="c-defs"></defs>
       <g id="c-leads"></g>
-      <path id="c-ink" stroke="url(#g-ink)"/>
-      <path id="c-body" stroke="url(#g-body)"/>
-      <path id="c-hi" stroke="url(#g-hi)"/>
+      <g id="c-paint"></g>
       <path id="c-glow"/>
       <path id="c-lit"/>
       <g id="c-pulses"></g>

@@ -14,15 +14,39 @@
 
   // Sprite measurements, in art units (1 unit = 1px when k = 1).
   const ARM = { faceX: 745.5, faceY: 409.5, prong: 47.5 };          // front face of the plug body
-  const SOCKET = { faceY: 50, mid: 123, cordY: 206 };               // face = sprite's left edge; cordY = where the drawn cord takes over
-  const CABLE = [[178, 47], [220, 58], [236, 99], [211, 141], [158, 167], [106, 202], [84, 246], [88, 266]]; // the painted cable's centre line
-  const CORD_W = 27;
+  const SOCKET = { faceY: 50, mid: 123, cordY: 204 };               // face = sprite's left edge; cordY = where the drawn cord takes over
+  // the painted cable's centre line, measured off the sprite; it ends where the cable hangs straight down
+  const CABLE = [[178, 47], [205, 50], [220, 60], [229, 76], [236, 92], [237.5, 100], [235.5, 116], [226, 132], [205.5, 148],
+    [185, 157.5], [165, 165.5], [144, 173.5], [127, 181], [114.5, 189], [106, 197], [99.7, 205], [94.5, 213], [91, 220.5],
+    [88.8, 228], [87.3, 236], [86.8, 244], [86.7, 252]];
+  const CORD_W = 17.6;                                               // the painted cable's thickness
+  // The drawn cord is painted the way the socket's cable is: ink outline, a lit side, a shaded side and
+  // loose highlight strokes. w and o are fractions of the cord's width; o > 0 is towards the lit side.
+  const PAINT = [
+    { c: "#0a0c0c", w: 1, o: 0 },
+    { c: "#45494c", w: 0.84, o: 0 },
+    { c: "#383c3f", w: 0.14, o: -0.07 },
+    { c: "#1b1f22", w: 0.25, o: -0.26 },
+    { c: "#2e3235", w: 0.04, o: -0.39 },
+    { c: "#5d6366", w: 0.15, o: 0.15, dash: [11, 2.5, 5, 4, 17, 1.5, 3, 6] },
+    { c: "#8a9194", w: 0.07, o: 0.13, dash: [5, 9, 9, 4, 2.5, 13, 7, 6] },
+  ];
 
   const page = $("#page"), hero = $("#hero"), art = $("#art"), hText = $("#h-text"), headline = $("#headline");
   const arm = $("#arm"), socket = $("#socket"), glow = $("#glow"), spark = $("#spark");
   const chip = $("#c-main"), hot = $("#h-plug"), hint = $("#hint");
   const svg = $("#cord"), leadsEl = $("#c-leads"), nodesEl = $("#c-nodes"), pulsesEl = $("#c-pulses");
-  const cInk = $("#c-ink"), cBody = $("#c-body"), cHi = $("#c-hi"), cGlow = $("#c-glow"), cLit = $("#c-lit");
+  const cGlow = $("#c-glow"), cLit = $("#c-lit");
+  const paint = PAINT.map((p, i) => {
+    const g = document.createElementNS("http://www.w3.org/2000/svg", "linearGradient");
+    g.id = "g-paint" + i; g.setAttribute("gradientUnits", "userSpaceOnUse"); g.setAttribute("x1", 0); g.setAttribute("x2", 0);
+    g.innerHTML = `<stop offset="0" stop-color="${p.c}" stop-opacity="0"/><stop offset="1" stop-color="${p.c}"/>`;
+    $("#c-defs").appendChild(g);
+    const el = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    el.setAttribute("stroke", `url(#g-paint${i})`);
+    $("#c-paint").appendChild(el);
+    return { ...p, g, el };
+  });
   const end = $("#demo"), tally = $("#tally"), endH = $("#demo h2"), endP = $("#demo .copy");
   const sw = $("#switch"), swLbl = $("#sw-lbl"), swBtn = $("#sw-btn");
   const steps = [...document.querySelectorAll(".step")].map((el) => ({
@@ -77,7 +101,7 @@
     const headBottom = hText.offsetTop + headline.offsetHeight;
     G.sy = G.narrow ? Math.max(H * 0.55, textBottom + 300 * k + 24) : Math.max(H * 0.57, headBottom + chip.offsetHeight + 64 * k + 14);
     G.sy = Math.min(G.sy, H - 250 * k);
-    G.cw = clamp(CORD_W * k, 10, 28);
+    G.cw = clamp(CORD_W * k, 7.5, 24);
 
     art.style.setProperty("--k", k);
     socket.style.transform = `translate3d(${G.sx}px, ${G.sy - SOCKET.faceY * k}px, 0)`;
@@ -135,24 +159,23 @@
       const c1x = a.x, c1y = a.y + dy * 0.5;
       d += ` C${c1x.toFixed(1)} ${c1y.toFixed(1)} ${b.x.toFixed(1)} ${(b.y - dy * 0.5).toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
     }
-    for (const p of [cInk, cBody, cHi, cGlow, cLit]) p.setAttribute("d", d);
-    cInk.setAttribute("stroke-width", cw);
-    cBody.setAttribute("stroke-width", cw - 2.5);
-    cHi.setAttribute("stroke-width", Math.max(1.5, cw * 0.13));
-    cHi.setAttribute("transform", `translate(${(-cw * 0.2).toFixed(1)} 0)`);
-    cHi.setAttribute("stroke-dasharray", [cw * 7, cw * 0.9, cw * 13, cw * 1.6, cw * 4, cw * 1.1].map((v) => v.toFixed(0)).join(" "));
-    cGlow.setAttribute("stroke-width", cw * 0.8);
-    cLit.setAttribute("stroke-width", Math.max(2.5, cw * 0.2));
-    // the drawn cord fades in over the last of the painted one
-    for (const id of ["g-ink", "g-body", "g-hi"]) {
-      const g = document.getElementById(id);
-      g.setAttribute("y1", fadeY); g.setAttribute("y2", fadeY + 46 * k);
+    cGlow.setAttribute("d", d); cLit.setAttribute("d", d);
+    cGlow.setAttribute("stroke-width", cw * 0.9);
+    cLit.setAttribute("stroke-width", Math.max(2.5, cw * 0.22));
+    // the drawn cord fades in over the last of the painted one, before the painted one fades out
+    const side = MIRROR ? 1 : -1;                        // which way the cable's lit side faces on the page
+    for (const p of paint) {
+      p.el.setAttribute("d", d);
+      p.el.setAttribute("stroke-width", Math.max(1, cw * p.w).toFixed(2));
+      p.el.setAttribute("transform", `translate(${(side * p.o * cw).toFixed(2)} 0)`);
+      if (p.dash) p.el.setAttribute("stroke-dasharray", p.dash.map((v) => (v * cw).toFixed(0)).join(" "));
+      p.g.setAttribute("y1", fadeY); p.g.setAttribute("y2", fadeY + 30 * k);
     }
 
-    L = cBody.getTotalLength();
+    L = cLit.getTotalLength();
     const n = Math.ceil(L / STEP) + 1;
     table = new Float32Array(n);
-    for (let i = 0; i < n; i++) table[i] = cBody.getPointAtLength(Math.min(L, i * STEP)).y;
+    for (let i = 0; i < n; i++) table[i] = cLit.getPointAtLength(Math.min(L, i * STEP)).y;
     for (let i = 1; i < n; i++) if (table[i] < table[i - 1]) table[i] = table[i - 1];
     minLit = sAtY(G.heroBottom + 30);
 
@@ -313,7 +336,7 @@
     }
     for (const p of pulses) {
       p.s += 0.95 * dt;
-      const pt = cBody.getPointAtLength(Math.min(p.s, L));
+      const pt = cLit.getPointAtLength(Math.min(p.s, L));
       if (!on || p.s > lit || pt.y > viewTop + vh + 80) { p.g.remove(); pulses.delete(p); continue; }
       p.g.setAttribute("transform", `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
     }

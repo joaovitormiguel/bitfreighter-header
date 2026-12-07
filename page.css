@@ -120,8 +120,8 @@ body:not(.hand-left) .art { transform: scaleX(-1); }
 .art .socket {
   width: calc(246.5px * var(--k));
   z-index: 3;
-  -webkit-mask-image: linear-gradient(#000 74%, transparent 94%);
-  mask-image: linear-gradient(#000 74%, transparent 94%);
+  -webkit-mask-image: linear-gradient(#000 87%, transparent 97%);
+  mask-image: linear-gradient(#000 87%, transparent 97%);
 }
 .art .glow {
   position: absolute;
