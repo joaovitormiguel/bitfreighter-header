@@ -84,9 +84,14 @@ button { font: inherit; color: inherit; }
   z-index: 3;
 }
 .cord path, .cord line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+/* the lit cord is its own layer, blended onto the painted cable under it: the cable itself turns
+   green, edge to edge, and the black around it stays black */
+.cord.lit { mix-blend-mode: color-dodge; }
 #c-glow, #c-lit { stroke: var(--green); opacity: 0; transition: opacity 0.2s ease; }
+#c-glow { filter: blur(7px); }
 body.on #c-lit { opacity: 1; }
-body.on #c-glow { opacity: 0.24; }
+body.on #c-glow { opacity: 0.5; }
+.truck path, .truck circle { fill: var(--bg); stroke: #fff; stroke-width: 1.3; }
 /* the rail the cord feeds, and the short leads from it to each step */
 #c-rail .rail { stroke: rgba(255, 255, 255, 0.2); stroke-width: 2; transition: stroke 0.25s ease; }
 #c-rail.on .rail { stroke: var(--green); filter: drop-shadow(0 0 6px rgba(63, 216, 0, 0.6)); }
@@ -229,11 +234,11 @@ body.on .hint::before { animation: none; }
 
 /* ---------- the six steps, across the page ----------
    Each card shares the row's grid lines, so titles, lines, results and pictures line up across all six. */
-.steps { position: relative; padding: 58px var(--pad) 0; }
+.steps { position: relative; padding: 68px var(--pad) 0; }
 .row {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  column-gap: clamp(12px, 1.4vw, 22px);
+  column-gap: clamp(18px, 2.2vw, 36px);
   max-width: 1500px;
 }
 .step { display: contents; }
@@ -251,6 +256,18 @@ body.on .hint::before { animation: none; }
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
+.ico { display: block; width: 38px; height: 38px; }
+.ico svg { display: block; width: 100%; height: 100%; fill: none; stroke: rgba(255, 255, 255, 0.55); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.25s ease; }
+.step.live .ico svg { stroke: var(--green); }
+.num {
+  display: block;
+  margin-top: 14px;
+  font: 700 11px/1 "Mulish", system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  color: var(--sub);
+  transition: color 0.25s ease;
+}
+.step.live .num { color: var(--green); }
 .kicker {
   display: flex;
   align-items: center;
@@ -261,42 +278,31 @@ body.on .hint::before { animation: none; }
   white-space: nowrap;
   color: var(--sub);
 }
-.kicker b {
-  padding: 5px 6px 4px;
-  border: 1px solid var(--line);
-  font-weight: 700;
-  color: #fff;
-  transition: color 0.25s ease, border-color 0.25s ease;
-}
-.step.live .kicker b { color: var(--green); border-color: rgba(63, 216, 0, 0.6); }
+.kicker b { padding: 5px 6px 4px; border: 1px solid rgba(63, 216, 0, 0.6); font-weight: 700; color: var(--green); }
 .ttl {
   display: block;
-  margin-top: 12px;
-  font-size: clamp(19px, 2.1vw, 30px);
+  margin-top: 8px;
+  font-size: clamp(20px, 2.1vw, 30px);
   font-weight: 800;
   line-height: 0.95;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   white-space: nowrap;
 }
-.one { display: block; margin-top: 8px; font: 400 13.5px/1.45 "Mulish", system-ui, sans-serif; color: var(--body); }
+.one { display: block; margin-top: 10px; max-width: 21em; font: 400 13.5px/1.5 "Mulish", system-ui, sans-serif; color: var(--body); }
 .res {
   display: flex;
   align-items: center;
-  gap: 7px;
-  margin-top: 12px;
-  padding: 6px 9px 6px 8px;
-  background: rgba(8, 11, 8, 0.94);
-  border: 1px dashed var(--line);
-  font: 600 12px/1.25 "Mulish", system-ui, sans-serif;
-  color: rgba(255, 255, 255, 0.4);
-  transition: color 0.25s ease, border-color 0.25s ease;
+  gap: 8px;
+  margin-top: 14px;
+  font: 600 12.5px/1.25 "Mulish", system-ui, sans-serif;
+  color: rgba(255, 255, 255, 0.36);
+  transition: color 0.25s ease;
 }
 .res::before { content: ""; flex: none; width: 6px; height: 6px; background: #3a413d; transition: background 0.25s ease; }
-.step.live .res { border-style: solid; border-color: rgba(63, 216, 0, 0.6); color: #fff; }
+.step.live .res { color: #fff; }
 .step.live .res::before { background: var(--green); }
-.pic { display: block; width: 100%; margin-top: 12px; }
-.pic img, .m-pic img {
+.m-pic img {
   display: block;
   width: 100%;
   height: auto;
@@ -305,15 +311,13 @@ body.on .hint::before { animation: none; }
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16%);
   mask-image: linear-gradient(to right, transparent 0, #000 16%);
 }
-.pic img { filter: grayscale(1) brightness(0.45); transition: filter 0.5s ease; }
-.step.live .pic img { filter: none; }
 .exp {
   display: block;
-  margin-top: 6px;
+  margin-top: 14px;
   font: 700 10.5px/1 "Mulish", system-ui, sans-serif;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--sub);
+  color: #5e665e;
   transition: color 0.2s ease;
 }
 .exp::after { content: " +"; }
@@ -324,7 +328,7 @@ body.on .hint::before { animation: none; }
 .grp {
   position: relative;
   grid-row: 7;
-  margin-top: 22px;
+  margin-top: 26px;
   padding-top: 11px;
   border-top: 1px solid var(--line);
   font-family: "Mulish", system-ui, sans-serif;
@@ -460,18 +464,20 @@ body.on .hint::before { animation: none; }
   .step { display: block; }
   .card {
     grid-template-rows: none;
-    grid-template-columns: minmax(0, 1fr) clamp(104px, 31vw, 210px);
-    column-gap: 14px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 16px;
     align-content: start;
     width: 100%;
-    padding: 13px 0 15px;
+    padding: 16px 0 18px;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
   }
   .card > * { grid-column: 1; }
-  .card > .pic { grid-column: 2; grid-row: 1 / span 3; align-self: center; margin: 0; }
-  .card > .exp { grid-column: 2; grid-row: 4; align-self: center; justify-self: end; margin: 10px 0 0; }
-  .ttl { margin-top: 10px; font-size: clamp(24px, 5.4vw, 34px); }
-  .res { margin-top: 10px; }
+  .card > .ico { grid-column: 2; grid-row: 1 / span 2; justify-self: end; width: 34px; height: 34px; }
+  .card > .exp { grid-column: 2; grid-row: 4; align-self: center; justify-self: end; margin: 14px 0 0; }
+  .num { margin-top: 2px; }
+  .ttl { font-size: clamp(24px, 5.4vw, 34px); }
+  .one { max-width: none; }
+  .res { margin-top: 14px; }
   .grp { margin: 0; padding: 0 0 12px; border: 0; }
   .grp::before, .grp::after { display: none; }
   .g2 { margin-top: 28px; }
@@ -500,7 +506,7 @@ body.on .hint::before { animation: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pic img, .res { transition: none; }
+  .ico svg, .res { transition: none; }
   .hint::before { animation: none; }
   .prompt, .prompt.show { transition: none; }
 }

@@ -33,10 +33,11 @@
       <g id="c-leads"></g>
       <g id="c-paint"></g>
       <path id="c-glow"/>
-      <path id="c-lit"/>
       <g id="c-pulses"></g>
       <g id="c-nodes"></g>
+      <g id="c-truck"></g>
     </svg>
+    <svg class="cord lit" aria-hidden="true"><path id="c-lit"/></svg>
 
     <section class="hero" id="hero" aria-label="A hand plugs Bitfreighter in. Its cord feeds the six steps of a load, from quote to invoice.">
       <div class="h-text" id="h-text">
@@ -70,11 +71,11 @@
 
         <div class="step" id="quote" style="--c:1">
           <button class="card" type="button" aria-expanded="false" aria-controls="m-quote">
-            <span class="kicker"><b>01</b> LiveQuote</span>
+            <span class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M22 5h11a2 2 0 0 1 2 2v11L19.4 33.6a2 2 0 0 1-2.8 0L6.4 23.4a2 2 0 0 1 0-2.8Z"/><circle cx="28.5" cy="11.5" r="2.2"/></svg></span>
+            <span class="num">01</span>
             <span class="ttl">Quote it.</span>
             <span class="one">Every shipper’s spot loads on one consolidated spot board, priced by your rules.</span>
             <span class="res">Bid ready · $2,433 all-in</span>
-            <span class="pic"><img src="assets/quote.webp" alt="A huge green-furred hand hangs a price tag on a small white truck." draggable="false"></span>
             <span class="exp">More</span>
           </button>
           <div class="more" id="m-quote" hidden>
@@ -92,11 +93,11 @@
 
         <div class="step" id="accept" style="--c:2">
           <button class="card" type="button" aria-expanded="false" aria-controls="m-accept">
-            <span class="kicker"><b>02</b> ShipperConnect</span>
+            <span class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14.5"/><path d="M13.2 20.6l4.6 4.6 9-10"/></svg></span>
+            <span class="num">02</span>
             <span class="ttl">Accept it.</span>
             <span class="one">The shipper’s tender reaches you by EDI. Answer it without an inbox.</span>
             <span class="res">Tender accepted · 990</span>
-            <span class="pic"><img src="assets/accept.webp" alt="The hand stamps a green check mark on a load tender while a small white truck waits." draggable="false"></span>
             <span class="exp">More</span>
           </button>
           <div class="more" id="m-accept" hidden>
@@ -112,11 +113,11 @@
 
         <div class="step" id="receive" style="--c:3">
           <button class="card" type="button" aria-expanded="false" aria-controls="m-receive">
-            <span class="kicker"><b>03</b> ShipperConnect</span>
+            <span class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4.5l13.5 7.5v16L20 35.5 6.5 28V12Z"/><path d="M6.5 12L20 19.5 33.5 12M20 19.5v16"/></svg></span>
+            <span class="num">03</span>
             <span class="ttl">Receive it.</span>
             <span class="one">The load builds in your TMS, straight from the shipper’s. Nobody retypes it.</span>
             <span class="res">Load built · 204</span>
-            <span class="pic"><img src="assets/receive.webp" alt="The hand sets the last box onto a small flatbed truck." draggable="false"></span>
             <span class="exp">More</span>
           </button>
           <div class="more" id="m-receive" hidden>
@@ -132,11 +133,11 @@
 
         <div class="step" id="update" style="--c:4">
           <button class="card" type="button" aria-expanded="false" aria-controls="m-update">
-            <span class="kicker"><b>04</b> ShipperConnect</span>
+            <span class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14.5"/><path d="M20 11v9l6 3.5"/></svg></span>
+            <span class="num">04</span>
             <span class="ttl">Update it.</span>
             <span class="one">Set the appointment once. Your customer’s TMS hears it from yours.</span>
             <span class="res">Appointment synced</span>
-            <span class="pic"><img src="assets/update.webp" alt="The hand sets a large clock above a small white truck at a loading dock." draggable="false"></span>
             <span class="exp">More</span>
           </button>
           <div class="more" id="m-update" hidden>
@@ -152,11 +153,11 @@
 
         <div class="step" id="track" style="--c:5">
           <button class="card" type="button" aria-expanded="false" aria-controls="m-track">
-            <span class="kicker"><b>05</b> ShipperConnect</span>
+            <span class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 35.5s11-10.2 11-18.5a11 11 0 0 0-22 0c0 8.3 11 18.5 11 18.5Z"/><circle cx="20" cy="17" r="4"/></svg></span>
+            <span class="num">05</span>
             <span class="ttl">Track it.</span>
             <span class="one">Every status your team logs reaches the customer as it happens.</span>
             <span class="res">Status sent · 214</span>
-            <span class="pic"><img src="assets/track.webp" alt="The hand plants a green map pin behind a small white truck on a mountain road." draggable="false"></span>
             <span class="exp">More</span>
           </button>
           <div class="more" id="m-track" hidden>
@@ -172,11 +173,11 @@
 
         <div class="step" id="invoice" style="--c:6">
           <button class="card" type="button" aria-expanded="false" aria-controls="m-invoice">
-            <span class="kicker"><b>06</b> ShipperConnect</span>
+            <span class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 5h20v30l-3.3-2.5-3.4 2.5-3.3-2.5-3.3 2.5-3.4-2.5L10 35Z"/><path d="M15 13h10M15 19h10M15 25h6"/></svg></span>
+            <span class="num">06</span>
             <span class="ttl">Invoice it.</span>
             <span class="one">Delivered means billed. The invoice lands in your customer’s TMS.</span>
             <span class="res">Invoice delivered · 210</span>
-            <span class="pic"><img src="assets/invoice.webp" alt="The hand posts an invoice into a glowing green slot as a small white truck drives away." draggable="false"></span>
             <span class="exp">More</span>
           </button>
           <div class="more" id="m-invoice" hidden>

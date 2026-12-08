@@ -1,6 +1,6 @@
 // One connection, one cord. The hand in the hero holds the plug. The first small scroll puts it in,
-// and the socket's cord feeds the six steps of a load, which light up one after the other across the
-// page with nothing to click. Add ?mode=interactive to let the visitor plug it in (and pull it out).
+// and the socket's cord feeds a rail above the six steps of a load. A small truck crosses the rail
+// once and each step lights as it passes, with nothing to click. Add ?mode=interactive to let the visitor plug it in (and pull it out).
 //
 // Hero art is laid out in "art space": the arm reaches in from the left, as painted. By default
 // the whole art layer is mirrored so the arm comes from the right and the headline keeps the left.
@@ -19,11 +19,13 @@
   // Sprite measurements, in art units (1 unit = 1px when k = 1).
   const ARM = { faceX: 745.5, faceY: 409.5, prong: 47.5 };          // front face of the plug body
   const SOCKET = { faceY: 50, mid: 123, w: 246.5, cordY: 204 };     // face = sprite's left edge; cordY = where the drawn cord takes over
-  // the painted cable's centre line, measured off the sprite; it ends where the cable hangs straight down
-  const CABLE = [[178, 47], [205, 50], [220, 60], [229, 76], [236, 92], [237.5, 100], [235.5, 116], [226, 132], [205.5, 148],
-    [185, 157.5], [165, 165.5], [144, 173.5], [127, 181], [114.5, 189], [106, 197], [99.7, 205], [94.5, 213], [91, 220.5],
-    [88.8, 228], [87.3, 236], [86.8, 244], [86.7, 252]];
-  const CABLE_X = 86.7, CABLE_Y = 252;                               // where the cable ends
+  // the painted cable's centre line, traced off the sprite from where it leaves the strain relief to
+  // where it hangs straight down. The cable is about 16.5 units thick.
+  const CABLE = [[185.2, 50.7], [195.1, 52.6], [204.7, 55.9], [213.6, 60.6], [221.5, 66.7], [228.3, 74.1], [233.3, 82.8], [236.2, 92.4],
+    [237.4, 102.3], [236.4, 112.3], [233.3, 121.8], [228, 130.4], [221.1, 137.6], [213.4, 144.1], [205.1, 149.6], [196.2, 154.2],
+    [186.9, 158.1], [177.5, 161.2], [168, 164.3], [158.4, 167.3], [148.9, 170.5], [139.6, 174.1], [130.5, 178.1], [121.8, 183.1],
+    [113.8, 189.2], [106.4, 195.9], [99.9, 203.5], [94.8, 212.2], [90.7, 221.3], [88.2, 230.9], [86.8, 240.9], [86.6, 252]];
+  const CABLE_X = 86.6, CABLE_Y = 252;                               // where the cable ends
   const CORD_W = 17.6;                                               // the painted cable's thickness
   // The drawn cord is painted the way the socket's cable is: ink outline, a lit side, a shaded side and
   // loose highlight strokes. w and o are fractions of the cord's width; o > 0 is towards the lit side.
@@ -36,15 +38,15 @@
     { c: "#5d6366", w: 0.15, o: 0.15, dash: [11, 2.5, 5, 4, 17, 1.5, 3, 6] },
     { c: "#8a9194", w: 0.07, o: 0.13, dash: [5, 9, 9, 4, 2.5, 13, 7, 6] },
   ];
-  const RAIL_UP = 22;            // the rail sits this far above the row of steps
+  const RAIL_UP = 28;            // the rail sits this far above the row of steps
   const NODE_IN = 7;             // each step's node sits this far in from its card's left edge
-  const STEP_MS = 240;           // time between one step lighting and the next
-  const CYCLE = 5600;            // after the first run, a load crosses the rail this often
+  const STEP_MS = 270;           // the truck's time from one step to the next
+  const TRUCK = { w: 42, h: 19, scale: 1.25 };
 
   const page = $("#page"), hero = $("#hero"), art = $("#art"), hText = $("#h-text"), headline = $("#headline"), lede = $("#lede");
   const arm = $("#arm"), socket = $("#socket"), glow = $("#glow"), spark = $("#spark");
   const chip = $("#c-main"), hot = $("#h-plug"), hint = $("#hint");
-  const railEl = $("#c-rail"), leadsEl = $("#c-leads"), nodesEl = $("#c-nodes"), pulsesEl = $("#c-pulses");
+  const railEl = $("#c-rail"), truckEl = $("#c-truck"), leadsEl = $("#c-leads"), nodesEl = $("#c-nodes"), pulsesEl = $("#c-pulses");
   const cGlow = $("#c-glow"), cLit = $("#c-lit");
   const row = $("#row"), dlg = $("#dlg"), prompt = $("#prompt");
   const sv = (tag, attrs, parent) => {
@@ -58,6 +60,8 @@
     g.innerHTML = `<stop offset="0" stop-color="${p.c}" stop-opacity="0"/><stop offset="1" stop-color="${p.c}"/>`;
     return { ...p, g, el: sv("path", { stroke: `url(#g-paint${i})` }, $("#c-paint")) };
   });
+  const truck = sv("g", { class: "truck" }, truckEl);               // drives right: trailer, cab, three wheels
+  truck.innerHTML = '<path d="M1 2.5h25v11.5H1z"/><path d="M28 6.5h7l5.5 5V14H28z"/><circle cx="7" cy="15.6" r="2.6"/><circle cx="13.6" cy="15.6" r="2.6"/><circle cx="35" cy="15.6" r="2.6"/>';
   const steps = [...document.querySelectorAll(".step")].map((el) => ({
     el, card: $(".card", el), more: $(".more", el), exp: $(".exp", el), res: $(".res", el),
     live: null, s: Infinity, pt: null, lead: null, node: null,
@@ -86,7 +90,7 @@
 
   // ---------- layout ----------
   // G.sx, G.sy: the socket's face in art space. toPage flips x when the art is mirrored.
-  const G = { W: 0, H: 0, k: 1, sx: 0, sy: 0, cw: 20, narrow: false, top: 0, railY: 0, chipSide: false };
+  const G = { W: 0, H: 0, k: 1, sx: 0, sy: 0, cw: 20, narrow: false, top: 0, railY: 0, rx0: 0, rx1: 0, col: 200, chipSide: false };
   const toPage = (ax) => (MIRROR ? G.W - ax : ax);
 
   let L = 0, table = new Float32Array(0), minLit = 0;
@@ -119,12 +123,14 @@
     } else {
       // slide the socket sideways so its cable comes down midway between two steps
       const xs = steps.map((s) => s.card.getBoundingClientRect().left - pl + NODE_IN);
+      // ...and far enough out that the hand, once plugged in, stays clear of the headline's end
       const cx = toPage(G.sx + CABLE_X * k);
-      let best = null;
-      for (let i = 0; i < xs.length - 1; i++) {
-        const m = (xs[i] + xs[i + 1]) / 2;
-        if (best === null || Math.abs(m - cx) < Math.abs(best - cx)) best = m;
-      }
+      const hl = headline.getBoundingClientRect();
+      const clear = (m) => (MIRROR ? m + (CABLE_X + 70) * k > hl.right - pl + 14 : m - (CABLE_X + 70) * k < hl.left - pl - 14);
+      const mids = xs.slice(1).map((x, i) => (xs[i] + x) / 2);
+      const pool = mids.filter(clear);
+      let best = pool.length ? null : mids[MIRROR ? mids.length - 1 : 0];
+      for (const m of pool) if (best === null || Math.abs(m - cx) < Math.abs(best - cx)) best = m;
       if (best !== null) G.sx = MIRROR ? W - best - CABLE_X * k : best - CABLE_X * k;
       // the chip goes beside the socket when the lede leaves room for it; otherwise above, as on a phone
       const far = toPage(G.sx + SOCKET.w * k), lr = lede.getBoundingClientRect();
@@ -196,23 +202,25 @@
         s.leadD = `M${s.pt.x.toFixed(1)} ${railY.toFixed(1)} V${(r.top - pr.top - 4).toFixed(1)}`;
       });
       pts.push({ x: p0.x, y: railY });
-      const xs = steps.map((s) => s.pt.x);
-      sv("path", { class: "rail", d: `M${Math.min(p0.x, ...xs).toFixed(1)} ${railY.toFixed(1)} H${Math.max(p0.x, ...xs).toFixed(1)}` }, railEl);
+      // the rail runs the width of the row, with room at its start for the truck to wait
+      const rr = row.getBoundingClientRect();
+      G.rx0 = Math.max(4, steps[0].pt.x - TRUCK.w * TRUCK.scale - 10); G.rx1 = rr.right - pr.left;
+      G.col = steps[1].pt.x - steps[0].pt.x;
+      sv("path", { class: "rail", d: `M${G.rx0.toFixed(1)} ${railY.toFixed(1)} H${G.rx1.toFixed(1)}` }, railEl);
     }
 
-    let d = `M${cab[0].x.toFixed(1)} ${cab[0].y.toFixed(1)}`;
-    for (let i = 1; i < nC - 1; i++) {
-      const mx = (cab[i].x + cab[i + 1].x) / 2, my = (cab[i].y + cab[i + 1].y) / 2;
-      d += ` Q${cab[i].x.toFixed(1)} ${cab[i].y.toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`;
+    let d = `M${cab[0].x.toFixed(2)} ${cab[0].y.toFixed(2)}`;
+    for (let i = 0; i < nC - 1; i++) {                    // a spline that passes through every traced point
+      const a = cab[Math.max(0, i - 1)], b = cab[i], c = cab[i + 1], e = cab[Math.min(nC - 1, i + 2)];
+      d += ` C${(b.x + (c.x - a.x) / 6).toFixed(2)} ${(b.y + (c.y - a.y) / 6).toFixed(2)} ${(c.x - (e.x - b.x) / 6).toFixed(2)} ${(c.y - (e.y - b.y) / 6).toFixed(2)} ${c.x.toFixed(2)} ${c.y.toFixed(2)}`;
     }
-    d += ` L${p0.x.toFixed(1)} ${p0.y.toFixed(1)}`;
     for (let i = 1; i < pts.length; i++) {
       const a = pts[i - 1], b = pts[i], dy = b.y - a.y;
       d += ` C${a.x.toFixed(1)} ${(a.y + dy * 0.5).toFixed(1)} ${b.x.toFixed(1)} ${(b.y - dy * 0.5).toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
     }
     cGlow.setAttribute("d", d); cLit.setAttribute("d", d);
-    cGlow.setAttribute("stroke-width", cw * 0.9);
-    cLit.setAttribute("stroke-width", Math.max(2.5, cw * 0.22));
+    cGlow.setAttribute("stroke-width", cw * 0.7);
+    cLit.setAttribute("stroke-width", (cw * 0.86).toFixed(2));  // just inside the cable's painted edge
     // the drawn cord fades in over the last of the painted one, before the painted one fades out
     const side = MIRROR ? 1 : -1;                        // which way the cable's lit side faces on the page
     for (const p of paint) {
@@ -323,7 +331,7 @@
   // ---------- current ----------
   // Once a step is running it stays running while the plug is in, so a relayout never restarts the show.
   const pulses = new Set();
-  let lastPulse = 0, load = null;
+  let lastPulse = 0;
   function current(dt) {
     const viewTop = -page.getBoundingClientRect().top, vh = innerHeight;
     if (on) {
@@ -343,26 +351,20 @@
       if (junction) junction.classList.toggle("live", powered);
       runAt = powered ? now + 140 : Infinity;
     }
-    const t = now - runAt;                                 // time since the load set off along the rail
-    steps.forEach((s, i) => {
-      const reached = G.narrow ? lit >= s.s - 1 : powered && (RM || t >= i * STEP_MS);
-      setLive(s, on && (s.live || reached));
-    });
-
-    // wide: one load crosses the rail, left to right, lighting each step as it passes; then again now and then
-    const span = (steps.length - 1) * STEP_MS, phase = t % CYCLE;
-    const show = powered && !RM && t >= 0 && phase <= span + 120;
-    if (show || load) {
-      if (!load) {
-        load = sv("g", { class: "pulse" }, pulsesEl);
-        load.innerHTML = `<circle class="halo" r="9"/><circle class="core" r="3.6"/>`;
-      }
-      load.style.display = show ? "" : "none";
-      if (show) {
-        const x = lerp(steps[0].pt.x, steps[steps.length - 1].pt.x, Math.min(1, phase / span));
-        load.setAttribute("transform", `translate(${x.toFixed(1)} ${G.railY.toFixed(1)})`);
-      }
+    // wide: the truck waits at the start of the rail, crosses it once and stops at the far end.
+    // Each step lights as the truck's nose passes its node.
+    let nose = 0;
+    if (!G.narrow) {
+      const from = steps[0].pt.x - 4, to = G.rx1 - 2;
+      nose = !powered ? from : RM ? to : Math.min(to, from + Math.max(0, now - runAt) / STEP_MS * G.col);
+      truck.setAttribute("transform", `translate(${(nose - TRUCK.w * TRUCK.scale).toFixed(1)} ${(G.railY - TRUCK.h * TRUCK.scale).toFixed(1)}) scale(${TRUCK.scale})`);
     }
+    truck.style.display = G.narrow ? "none" : "";
+    for (const s of steps) {
+      const reached = G.narrow ? lit >= s.s - 1 : powered && nose >= s.pt.x;
+      setLive(s, on && (s.live || reached));
+    }
+
     // narrow: pulses run down the lit part of the cord that is on screen
     if (G.narrow && on && !RM && now - lastPulse > 2400 && lit > 40) {
       lastPulse = now;
