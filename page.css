@@ -173,7 +173,7 @@ body.on .art .glow { opacity: 1; }
 .chip .t, .st .t { margin-top: 3px; font-size: 14.5px; font-weight: 600; color: #fff; }
 .st .m { margin-top: 3px; font-size: 12.5px; color: var(--sub); }
 .chip { position: absolute; left: 0; top: 0; z-index: 7; min-width: 150px; white-space: nowrap; pointer-events: none; }
-body.on .chip, .step.live .st, .end.live .tally { border-style: solid; border-color: rgba(63, 216, 0, 0.6); }
+body.on .chip, .step.live .st, .grid.live .tally { border-style: solid; border-color: rgba(63, 216, 0, 0.6); }
 body.on .chip .l, .step.live .st .l { color: var(--green); }
 .flash { animation: flash 0.7s ease-out; }
 @keyframes flash { 0% { border-color: #fff; } }
@@ -261,14 +261,78 @@ body.on .hint::before { animation: none; }
 .copy { font: 400 clamp(16px, 1.3vw, 18px)/1.55 "Mulish", system-ui, sans-serif; color: var(--body); }
 .st { margin-top: 28px; }
 
-/* ---------- the end of the cord ---------- */
+/* ---------- the grid at the end of the cord ----------
+   Six lanes between the shipper and your TMS, each with a gate. The cord feeds one rail that
+   reaches every gate. Geometry is laid out in page.js. */
+.grid {
+  position: relative;
+  z-index: 4;
+  padding: clamp(36px, 7vh, 80px) var(--pad) 0;
+  text-align: center;
+}
+.grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.055) 1px, transparent 1.6px) 0 0 / 28px 28px;
+  -webkit-mask-image: linear-gradient(transparent, #000 150px, #000 calc(100% - 70px), transparent);
+  mask-image: linear-gradient(transparent, #000 150px, #000 calc(100% - 70px), transparent);
+}
+.circuit { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.circuit line, .circuit path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.circuit .road { stroke: rgba(255, 255, 255, 0.2); stroke-width: 1; }
+.circuit .term { stroke: #fff; stroke-width: 3; }
+.circuit .trace { stroke: rgba(255, 255, 255, 0.2); stroke-width: 1.5; }
+.circuit .lamp { fill: var(--bg); stroke: rgba(255, 255, 255, 0.5); stroke-width: 1.5; transition: fill 0.5s ease, stroke 0.5s ease; }
+.circuit .lamp.go { fill: var(--green); stroke: var(--green); transition: none; }
+/* a lane: lit up to its gate, dark after it until the gate opens */
+.circuit .pre { stroke: rgba(255, 255, 255, 0.66); stroke-width: 2; }
+.circuit .post, .circuit .tap, .circuit .rail { stroke: rgba(255, 255, 255, 0.17); stroke-width: 2; transition: stroke 0.3s ease; }
+.circuit .dot { fill: rgba(255, 255, 255, 0.3); transition: fill 0.3s ease; }
+.circuit .gate { fill: var(--bg); stroke: rgba(255, 255, 255, 0.78); stroke-width: 2; transition: stroke 0.3s ease; }
+.circuit .glamp { fill: none; stroke: #fff; stroke-width: 1.4; }
+.circuit .lane.open .post { stroke: rgba(63, 216, 0, 0.6); }
+.circuit .lane.open .tap { stroke: var(--green); }
+.circuit .lane.open .dot { fill: var(--green); }
+.circuit .lane.open .gate { stroke: var(--green); filter: drop-shadow(0 0 5px rgba(63, 216, 0, 0.55)); }
+.circuit .lane.open .glamp { fill: var(--green); stroke: var(--green); }
+.circuit.on .rail { stroke: var(--green); filter: drop-shadow(0 0 6px rgba(63, 216, 0, 0.6)); }
+.circuit .flow { stroke: var(--pale); stroke-width: 1.6; stroke-dasharray: 2 18; opacity: 0; transition: opacity 0.3s ease; }
+.circuit.on .flow { opacity: 0.9; }
+.gp .core { fill: #fff; }
+.gp .halo { fill: #fff; opacity: 0.2; }
+.gp.done .core, .gp.done .halo { fill: var(--green); }
+
+.g-trucks { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.g-trucks img { position: absolute; left: 0; top: 0; display: block; height: auto; }
+.glabel, .tlabel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  font: 700 11px/1 "Mulish", system-ui, sans-serif;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.glabel { padding: 3px 4px 2px; background: var(--bg); transform: translateY(-100%); color: rgba(255, 255, 255, 0.62); transition: color 0.3s ease; }
+.glabel.rev { transform: translate(-100%, -100%); }
+.glabel.open { color: var(--green); }
+.tlabel { color: #fff; }
+.tlabel.right { transform: translateX(-100%); }
+
 .end {
   position: relative;
   z-index: 4;
-  padding: clamp(60px, 12vh, 130px) var(--pad) clamp(90px, 16vh, 170px);
+  padding: clamp(40px, 7vh, 84px) var(--pad) clamp(90px, 16vh, 170px);
   text-align: center;
 }
 .tally {
+  position: relative;
+  z-index: 3;
   display: inline-block;
   padding: 9px 14px;
   background: rgba(8, 11, 8, 0.94);
@@ -279,8 +343,8 @@ body.on .hint::before { animation: none; }
   transition: border-color 0.3s ease;
 }
 .tally b { font-weight: 700; color: #fff; }
-.end.live .tally b { color: var(--green); }
-.end h2 { margin: 30px 0 16px; }
+.grid.live .tally b { color: var(--green); }
+.end h2 { margin: 0 0 16px; }
 .end .copy { max-width: 30em; margin: 0 auto 34px; }
 
 /* ---------- the switch that follows you down the page ---------- */
@@ -343,7 +407,9 @@ body.on .switch button { background: none; border-color: var(--line); color: #ff
     mask-image: linear-gradient(to left, transparent 0, #000 12%);
   }
   .step.pl .pic img { transform: none; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12%); mask-image: linear-gradient(to right, transparent 0, #000 12%); }
-  .end { text-align: left; padding: 40px var(--pad) 90px calc(var(--pad) + 44px); }
+  .grid { text-align: left; padding: 30px var(--pad) 0 calc(var(--pad) + 44px); }
+  .glabel, .tlabel { font-size: 9.5px; }
+  .end { text-align: left; padding: 34px var(--pad) 90px calc(var(--pad) + 44px); }
   .end .copy { margin-left: 0; }
 }
 @media (max-width: 520px) {

@@ -119,8 +119,19 @@
       </div>
     </section>
 
-    <section class="end" id="demo" data-on-h="That was one load." data-on-p="Quoted, accepted, built, updated, tracked and invoiced. Nobody typed it twice." data-off-h="That load is still waiting." data-off-p="Six steps, six people to chase. Plug it back in.">
+    <!-- the grid: the cord feeds one rail, the rail opens a gate on each of the six lanes. Drawn by page.js -->
+    <section class="grid" id="grid" aria-label="A circuit between the shipper and your TMS with six lanes, one for each step. Each lane has a gate that needs a human. With Bitfreighter plugged in, one rail opens all six and the trucks leave.">
       <p class="tally" id="tally" aria-live="polite"><b>0 of 6</b> steps running</p>
+      <svg class="circuit" id="circuit" aria-hidden="true">
+        <g id="g-static"></g>
+        <g id="g-pulses"></g>
+      </svg>
+      <div class="g-trucks" id="g-trucks" aria-hidden="true"></div>
+      <div class="tlabel" id="t-ship" aria-hidden="true">Shipper</div>
+      <div class="tlabel right" id="t-you" aria-hidden="true">Your TMS</div>
+    </section>
+
+    <section class="end" id="demo" data-on-h="That was one load." data-on-p="Quoted, accepted, built, updated, tracked and invoiced. Nobody typed it twice." data-off-h="That load is still waiting." data-off-p="Six steps, six people to chase. Plug it back in.">
       <h2>That load is still waiting.</h2>
       <p class="copy">Six steps, six people to chase. Plug it back in.</p>
       <a class="btn big" href="#" id="cta">Book a demo</a>
