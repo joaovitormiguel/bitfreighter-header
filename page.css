@@ -91,7 +91,8 @@ button { font: inherit; color: inherit; }
 #c-glow { filter: blur(7px); }
 body.on #c-lit { opacity: 1; }
 body.on #c-glow { opacity: 0.5; }
-.truck path, .truck circle { fill: var(--bg); stroke: #fff; stroke-width: 1.3; }
+.sweep { opacity: 0; transition: opacity 0.4s ease; }
+.sweep.run { opacity: 1; transition: none; }
 /* the rail the cord feeds, and the short leads from it to each step */
 #c-rail .rail { stroke: rgba(255, 255, 255, 0.2); stroke-width: 2; transition: stroke 0.25s ease; }
 #c-rail.on .rail { stroke: var(--green); filter: drop-shadow(0 0 6px rgba(63, 216, 0, 0.6)); }
@@ -256,7 +257,7 @@ body.on .hint::before { animation: none; }
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.ico { display: block; width: 38px; height: 38px; }
+.ico { display: block; width: 38px; height: 38px; margin-left: -5px; }   /* the drawing's edge lines up with the text */
 .ico svg { display: block; width: 100%; height: 100%; fill: none; stroke: rgba(255, 255, 255, 0.55); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.25s ease; }
 .step.live .ico svg { stroke: var(--green); }
 .num {
@@ -472,7 +473,7 @@ body.on .hint::before { animation: none; }
     border-top: 1px solid rgba(255, 255, 255, 0.1);
   }
   .card > * { grid-column: 1; }
-  .card > .ico { grid-column: 2; grid-row: 1 / span 2; justify-self: end; width: 34px; height: 34px; }
+  .card > .ico { grid-column: 2; grid-row: 1 / span 2; justify-self: end; width: 34px; height: 34px; margin-left: 0; }
   .card > .exp { grid-column: 2; grid-row: 4; align-self: center; justify-self: end; margin: 14px 0 0; }
   .num { margin-top: 2px; }
   .ttl { font-size: clamp(24px, 5.4vw, 34px); }

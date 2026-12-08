@@ -1,5 +1,5 @@
 // One connection, one cord. The hand in the hero holds the plug. The first small scroll puts it in,
-// and the socket's cord feeds a rail above the six steps of a load. A small truck crosses the rail
+// and the socket's cord feeds a rail above the six steps of a load. A light runs along the rail
 // once and each step lights as it passes, with nothing to click. Add ?mode=interactive to let the visitor plug it in (and pull it out).
 //
 // Hero art is laid out in "art space": the arm reaches in from the left, as painted. By default
@@ -39,14 +39,12 @@
     { c: "#8a9194", w: 0.07, o: 0.13, dash: [5, 9, 9, 4, 2.5, 13, 7, 6] },
   ];
   const RAIL_UP = 28;            // the rail sits this far above the row of steps
-  const NODE_IN = 7;             // each step's node sits this far in from its card's left edge
-  const STEP_MS = 270;           // the truck's time from one step to the next
-  const TRUCK = { w: 42, h: 19, scale: 1.25 };
+  const STEP_MS = 270;           // the light's time from one step to the next
 
   const page = $("#page"), hero = $("#hero"), art = $("#art"), hText = $("#h-text"), headline = $("#headline"), lede = $("#lede");
   const arm = $("#arm"), socket = $("#socket"), glow = $("#glow"), spark = $("#spark");
   const chip = $("#c-main"), hot = $("#h-plug"), hint = $("#hint");
-  const railEl = $("#c-rail"), truckEl = $("#c-truck"), leadsEl = $("#c-leads"), nodesEl = $("#c-nodes"), pulsesEl = $("#c-pulses");
+  const railEl = $("#c-rail"), leadsEl = $("#c-leads"), nodesEl = $("#c-nodes"), pulsesEl = $("#c-pulses");
   const cGlow = $("#c-glow"), cLit = $("#c-lit");
   const row = $("#row"), dlg = $("#dlg"), prompt = $("#prompt");
   const sv = (tag, attrs, parent) => {
@@ -60,14 +58,16 @@
     g.innerHTML = `<stop offset="0" stop-color="${p.c}" stop-opacity="0"/><stop offset="1" stop-color="${p.c}"/>`;
     return { ...p, g, el: sv("path", { stroke: `url(#g-paint${i})` }, $("#c-paint")) };
   });
-  const truck = sv("g", { class: "truck" }, truckEl);               // drives right: trailer, cab, three wheels
-  truck.innerHTML = '<path d="M1 2.5h25v11.5H1z"/><path d="M28 6.5h7l5.5 5V14H28z"/><circle cx="7" cy="15.6" r="2.6"/><circle cx="13.6" cy="15.6" r="2.6"/><circle cx="35" cy="15.6" r="2.6"/>';
+  const sweep = sv("g", { class: "pulse sweep" }, pulsesEl);        // the light that runs along the rail
+  sweep.innerHTML = '<circle class="halo" r="9"/><circle class="core" r="3"/>';
   const steps = [...document.querySelectorAll(".step")].map((el) => ({
-    el, card: $(".card", el), more: $(".more", el), exp: $(".exp", el), res: $(".res", el),
+    el, card: $(".card", el), ico: $(".ico", el), more: $(".more", el), exp: $(".exp", el), res: $(".res", el),
     live: null, s: Infinity, pt: null, lead: null, node: null,
   }));
 
   const lerp = (a, b, k) => a + (b - a) * k;
+  // wide: each step's node sits right above the middle of its icon
+  const nodeX = (s, left) => { const r = s.ico.getBoundingClientRect(); return r.left + r.width / 2 - left; };
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const easeIn = (k) => k * k;
 
@@ -122,7 +122,7 @@
       hero.style.minHeight = Math.round(G.sy + 150 * k) + "px";
     } else {
       // slide the socket sideways so its cable comes down midway between two steps
-      const xs = steps.map((s) => s.card.getBoundingClientRect().left - pl + NODE_IN);
+      const xs = steps.map((s) => nodeX(s, pl));
       // ...and far enough out that the hand, once plugged in, stays clear of the headline's end
       const cx = toPage(G.sx + CABLE_X * k);
       const hl = headline.getBoundingClientRect();
@@ -198,13 +198,12 @@
       const railY = G.railY = rowTop - RAIL_UP;
       steps.forEach((s) => {
         const r = s.card.getBoundingClientRect();
-        s.pt = { x: r.left - pr.left + NODE_IN, y: railY };
+        s.pt = { x: nodeX(s, pr.left), y: railY };
         s.leadD = `M${s.pt.x.toFixed(1)} ${railY.toFixed(1)} V${(r.top - pr.top - 4).toFixed(1)}`;
       });
       pts.push({ x: p0.x, y: railY });
-      // the rail runs the width of the row, with room at its start for the truck to wait
-      const rr = row.getBoundingClientRect();
-      G.rx0 = Math.max(4, steps[0].pt.x - TRUCK.w * TRUCK.scale - 10); G.rx1 = rr.right - pr.left;
+      // the rail runs from the first step's node to the last one's
+      G.rx0 = steps[0].pt.x; G.rx1 = steps[steps.length - 1].pt.x;
       G.col = steps[1].pt.x - steps[0].pt.x;
       sv("path", { class: "rail", d: `M${G.rx0.toFixed(1)} ${railY.toFixed(1)} H${G.rx1.toFixed(1)}` }, railEl);
     }
@@ -351,17 +350,17 @@
       if (junction) junction.classList.toggle("live", powered);
       runAt = powered ? now + 140 : Infinity;
     }
-    // wide: the truck waits at the start of the rail, crosses it once and stops at the far end.
-    // Each step lights as the truck's nose passes its node.
-    let nose = 0;
+    // wide: a light runs along the rail once, from the first step to the last, and each step
+    // lights as it passes
+    let front = 0;
     if (!G.narrow) {
-      const from = steps[0].pt.x - 4, to = G.rx1 - 2;
-      nose = !powered ? from : RM ? to : Math.min(to, from + Math.max(0, now - runAt) / STEP_MS * G.col);
-      truck.setAttribute("transform", `translate(${(nose - TRUCK.w * TRUCK.scale).toFixed(1)} ${(G.railY - TRUCK.h * TRUCK.scale).toFixed(1)}) scale(${TRUCK.scale})`);
+      const from = G.rx0, to = G.rx1;
+      front = !powered ? from - 1 : RM ? to : Math.min(to, from + Math.max(0, now - runAt) / STEP_MS * G.col);
+      sweep.setAttribute("transform", `translate(${front.toFixed(1)} ${G.railY.toFixed(1)})`);
     }
-    truck.style.display = G.narrow ? "none" : "";
+    sweep.classList.toggle("run", !G.narrow && powered && !RM && front < G.rx1);
     for (const s of steps) {
-      const reached = G.narrow ? lit >= s.s - 1 : powered && nose >= s.pt.x;
+      const reached = G.narrow ? lit >= s.s - 1 : powered && front >= s.pt.x - 0.5;
       setLive(s, on && (s.live || reached));
     }
 

@@ -2,7 +2,7 @@
 
 Staged at https://joaovitormiguel.github.io/bitfreighter-header/
 
-**The idea.** A hand holds a plug next to a socket, beside the headline "WE DO EDI. WE DO QUOTING." The first small scroll puts the plug in. The socket's cable turns green and feeds a rail, a small truck crosses the rail once, and the six steps of a load light up as it passes, left to right, with nothing to click: quote it, accept it, receive it, update it, track it, invoice it.
+**The idea.** A hand holds a plug next to a socket, beside the headline "WE DO EDI. WE DO QUOTING." The first small scroll puts the plug in. The socket's cable turns green and feeds a rail, a light runs along the rail once, and the six steps of a load light up as it passes, left to right, with nothing to click: quote it, accept it, receive it, update it, track it, invoice it.
 
 Each step in the row is kept plain: a line icon, a number, the title, one sentence and the result. The painted illustrations only show when a step is opened.
 
@@ -27,7 +27,7 @@ This version follows the client's feedback of 8 December 2026: no long scroll, n
 |---|---|
 | `index.html` | The page: nav, hero, six steps, closing block, the popup and the strip. All copy lives here. |
 | `page.css` | Styles. Under 1000px wide the steps stack and the cord moves to the left margin. |
-| `page.js` | Hero layout, the plug, the cord and rail, the truck, what lights when, opening a step, the popup. No build step, no dependencies. |
+| `page.js` | Hero layout, the plug, the cord and rail, the running light, what lights when, opening a step, the popup. No build step, no dependencies. |
 | `assets/` | The hand with the plug, the socket, six painted step illustrations, the logo (and the truck used by `/scroll/`). |
 | `scroll/` | The earlier long page, with its own `index.html`, `page.css` and `page.js`. It shares `assets/`. |
 
