@@ -1,27 +1,38 @@
 # Bitfreighter homepage prototype
 
-One page, staged at https://joaovitormiguel.github.io/bitfreighter-header/
+Staged at https://joaovitormiguel.github.io/bitfreighter-header/
 
-**The idea.** Bitfreighter is the one connection between a broker or carrier's TMS and their shippers. The hero shows it as a plug: a hand holds the plug next to a socket, with the headline "WE DO EDI. WE DO QUOTING." on the other side. The socket's cord runs down the whole page through six steps of a load: quote it, accept it, receive it, update it, track it, invoice it.
+**The idea.** A hand holds a plug next to a socket, beside the headline "WE DO EDI. WE DO QUOTING." The first small scroll puts the plug in. The socket's cord feeds a rail, and the six steps of a load light up across the page, left to right, with nothing to click: quote it, accept it, receive it, update it, track it, invoice it.
 
-- **Unplugged** (how the page opens): every step is stuck and says who it is waiting on.
-- **Plugged in** (the visitor does it: bring the plug to the socket, or click or tap it): current runs down the cord as you scroll, and each step it reaches starts running.
-- **The grid** (where the cord ends): six lanes between the shipper and your TMS, one for each step, each with a gate that needs a human. The cord feeds one rail that reaches every gate. Unplugged, messages queue at the gates and trucks wait on the road; when the current arrives all six open and the trucks leave. It is the "connector" header test (kept at `options-archive`), rebuilt with six lanes and fed by the page's cord instead of its own plug.
-- A small switch follows you down the page so you can pull the plug, or plug it back in, from anywhere.
+This version follows the client's feedback of 8 December 2026: no long scroll, no click to plug in, the steps play by themselves and sideways, no "without Bitfreighter" story, and a "See the product in action" prompt that comes to the visitor.
+
+- **Two products.** Step 1 is LiveQuote, "your consolidated spot board". Steps 2 to 6 are ShipperConnect (EDI between your TMS and your shippers'). The page does not say LiveQuote connects to the TMS. A bracket under the steps shows which product covers which.
+- **Opening a step.** Each step is a button. It opens the fuller description and the bigger picture underneath (inline on a phone).
+- **See the product in action.** The green button in the hero, a slim strip that slides up from the bottom a moment after the steps have played (or after six seconds without a scroll), and the last block all open the same popup: a tile for each product and "Book a live demo". The tiles are placeholders for a tour or video; for now they open the product pages.
+- **Phone and tablet** (under 1000px wide): the cord runs down the left margin and the steps stack as compact rows. Each row lights as it comes on screen.
+
+## Three versions to compare
+
+| Link | What it is |
+|---|---|
+| `/` | The page does it: plugs in on the first scroll, steps play by themselves. |
+| `/?mode=interactive` | Same layout, but the visitor plugs it in (bring the plug to the socket, or click it) and can pull it out again. |
+| `/scroll/` | The earlier long page: the cord runs down through six full-height steps and ends in the grid of six gated lanes. Kept as it was before the feedback. |
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `index.html` | The page: nav, hero, six steps, the grid, closing block. All copy lives here, including each step's "on" and "off" lines (`data-on-*`, `data-off-*`). |
-| `page.css` | Styles. Under 900px wide the cord moves to the left margin and the steps stack. |
-| `page.js` | Hero layout, the plug, the cord's path, the current, the on/off states and the grid at the end. No build step, no dependencies. |
-| `assets/` | The hand with the plug, the socket, six painted step illustrations, the truck for the grid, the logo. |
+| `index.html` | The page: nav, hero, six steps, closing block, the popup and the strip. All copy lives here. |
+| `page.css` | Styles. Under 1000px wide the steps stack and the cord moves to the left margin. |
+| `page.js` | Hero layout, the plug, the cord and rail, what lights when, opening a step, the popup. No build step, no dependencies. |
+| `assets/` | The hand with the plug, the socket, six painted step illustrations, the logo (and the truck used by `/scroll/`). |
+| `scroll/` | The earlier long page, with its own `index.html`, `page.css` and `page.js`. It shares `assets/`. |
 
 ## Looking at it
 
 - Add `?hand=left` to the URL to see the hero the other way round (hand on the left, headline on the right).
-- With reduced motion on, nothing follows the cursor and the current does not animate; a click still plugs it in.
+- With reduced motion on, the page opens already plugged in and nothing animates.
 - For checking without waiting on real frames, the console has `__page.step(2000)` (run two seconds at once), `__page.plug()`, `__page.pull()` and `__page.state()`.
 
 ## To run it locally
@@ -34,6 +45,6 @@ Then open http://localhost:4173/
 
 ## Status
 
-Working prototype. Step copy is drafted from the current site's "How it works" section and has not been reviewed by the client. Loads, prices and timings in the chips are placeholders.
+Working prototype. All copy is drafted from the current site and has not been reviewed by the client. Shippers, prices and EDI results in the chips and in the popup are placeholders.
 
 The eight earlier header tests (night yard, the hand, mountain, connector, night road, office, conveyor, drawbridges) were removed from `main`; they are kept at the `options-archive` tag.

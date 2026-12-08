@@ -21,14 +21,15 @@
     </nav>
     <div class="nav-actions">
       <a href="#">Login</a>
-      <a class="btn" href="#demo">Book a demo</a>
+      <a class="btn" href="https://bitfreighter.com/demo">Book a demo</a>
     </div>
   </header>
 
   <main class="page" id="page">
-    <!-- the cord: drawn by page.js from the socket in the hero down through every step -->
+    <!-- the cord: drawn by page.js from the socket in the hero down to the six steps -->
     <svg class="cord" id="cord" aria-hidden="true">
       <defs id="c-defs"></defs>
+      <g id="c-rail"></g>
       <g id="c-leads"></g>
       <g id="c-paint"></g>
       <path id="c-glow"/>
@@ -37,10 +38,13 @@
       <g id="c-nodes"></g>
     </svg>
 
-    <section class="hero" id="hero" aria-label="A hand holds a plug next to a socket. Plugged in, Bitfreighter runs every step of a load. Unplugged, each step waits on a person.">
+    <section class="hero" id="hero" aria-label="A hand plugs Bitfreighter in. Its cord feeds the six steps of a load, from quote to invoice.">
       <div class="h-text" id="h-text">
         <h1 class="headline" id="headline">WE DO <span>EDI</span>.<br>WE DO <span>QUOTING</span>.</h1>
-        <p class="lede">One connection between your TMS and every shipper you haul for. Everything below runs on it.</p>
+        <p class="lede" id="lede">Two products, one place. <b>ShipperConnect</b> runs EDI between your TMS and your shippers’. <b>LiveQuote</b> is your consolidated spot board.</p>
+        <div class="h-cta">
+          <button class="btn big" type="button" data-demo><svg viewBox="0 0 11 12" aria-hidden="true"><path d="M0 0l11 6-11 6z"/></svg>See the product in action</button>
+        </div>
       </div>
 
       <div class="art" id="art" aria-hidden="true">
@@ -54,97 +58,195 @@
         <div class="l">Bitfreighter</div>
         <div class="t">Disconnected</div>
       </div>
-      <button class="hot" id="h-plug" type="button" aria-pressed="false">Plug Bitfreighter in</button>
-      <p class="hint" id="hint" aria-hidden="true">Plug it in</p>
-
+      <!-- only in ?mode=interactive, where the visitor plugs it in -->
+      <button class="hot" id="h-plug" type="button" aria-pressed="false" hidden>Plug Bitfreighter in</button>
+      <p class="hint" id="hint" aria-hidden="true" hidden>Plug it in</p>
     </section>
 
-    <section class="step pr" id="quote" data-on-t="$1,840 all-in · Denver → Salt Lake City" data-on-m="Quoted by your rules in 9 seconds" data-off-t="Waiting on a human" data-off-m="Spot load posted. Nobody has priced it yet.">
-      <div class="pic"><img src="assets/quote.webp" alt="A huge green-furred hand hangs a price tag on a small white truck." loading="lazy" draggable="false"></div>
-      <div class="txt">
-        <p class="kicker"><b>01</b> LiveQuote</p>
-        <h2>Quote it.</h2>
-        <p class="copy">Spot loads do not wait. Your rules price every load on every shipper board and send the bid before anyone has opened a tab.</p>
-        <div class="st"><div class="l">Quoting</div><div class="t"></div><div class="m"></div></div>
+    <!-- six steps across the page. Each card opens a fuller description underneath. -->
+    <section class="steps" id="steps" aria-label="One load in six steps">
+      <div class="row" id="row">
+        <p class="grp g1"><b>LiveQuote</b><span>Your consolidated spot board</span></p>
+
+        <div class="step" id="quote" style="--c:1">
+          <button class="card" type="button" aria-expanded="false" aria-controls="m-quote">
+            <span class="kicker"><b>01</b> LiveQuote</span>
+            <span class="ttl">Quote it.</span>
+            <span class="one">Every shipper’s spot loads on one consolidated spot board, priced by your rules.</span>
+            <span class="res">Bid ready · $2,433 all-in</span>
+            <span class="pic"><img src="assets/quote.webp" alt="A huge green-furred hand hangs a price tag on a small white truck." draggable="false"></span>
+            <span class="exp">More</span>
+          </button>
+          <div class="more" id="m-quote" hidden>
+            <div class="m-pic"><img src="assets/quote.webp" alt="" loading="lazy" draggable="false"></div>
+            <div class="m-txt">
+              <p class="kicker"><b>01</b> LiveQuote · consolidated spot board</p>
+              <h2>Quote it.</h2>
+              <p class="copy">Spot freight shows up on a dozen shipper portals at once. LiveQuote puts every one of those boards on a single consolidated spot board, prices each load by your rules and lines the bid up for your team to send. No tab-hopping.</p>
+              <div class="st"><div class="l">LiveQuote</div><div class="t">Northline Beverage · $2,433 all-in</div><div class="m">Priced by your rules. Ready to bid.</div></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="grp g2"><b>ShipperConnect</b><span>EDI between your TMS and your shippers’</span></p>
+
+        <div class="step" id="accept" style="--c:2">
+          <button class="card" type="button" aria-expanded="false" aria-controls="m-accept">
+            <span class="kicker"><b>02</b> ShipperConnect</span>
+            <span class="ttl">Accept it.</span>
+            <span class="one">The shipper’s tender reaches you by EDI. Answer it without an inbox.</span>
+            <span class="res">Tender accepted · 990</span>
+            <span class="pic"><img src="assets/accept.webp" alt="The hand stamps a green check mark on a load tender while a small white truck waits." draggable="false"></span>
+            <span class="exp">More</span>
+          </button>
+          <div class="more" id="m-accept" hidden>
+            <div class="m-pic"><img src="assets/accept.webp" alt="" loading="lazy" draggable="false"></div>
+            <div class="m-txt">
+              <p class="kicker"><b>02</b> ShipperConnect · EDI</p>
+              <h2>Accept it.</h2>
+              <p class="copy">The shipper sends the tender over EDI and it comes straight to you. Answer it in seconds: no inbox to watch, no award missed because someone was at lunch.</p>
+              <div class="st"><div class="l">Tender</div><div class="t">Tender accepted · EDI 990</div><div class="m">Answered the minute it arrived</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step" id="receive" style="--c:3">
+          <button class="card" type="button" aria-expanded="false" aria-controls="m-receive">
+            <span class="kicker"><b>03</b> ShipperConnect</span>
+            <span class="ttl">Receive it.</span>
+            <span class="one">The load builds in your TMS, straight from the shipper’s. Nobody retypes it.</span>
+            <span class="res">Load built · 204</span>
+            <span class="pic"><img src="assets/receive.webp" alt="The hand sets the last box onto a small flatbed truck." draggable="false"></span>
+            <span class="exp">More</span>
+          </button>
+          <div class="more" id="m-receive" hidden>
+            <div class="m-pic"><img src="assets/receive.webp" alt="" loading="lazy" draggable="false"></div>
+            <div class="m-txt">
+              <p class="kicker"><b>03</b> ShipperConnect · EDI</p>
+              <h2>Receive it.</h2>
+              <p class="copy">The load builds itself in your TMS, straight from the shipper’s. Nobody retypes it. Nobody finds it in an email three days later.</p>
+              <div class="st"><div class="l">Order entry</div><div class="t">Load built in your TMS · EDI 204</div><div class="m">Straight from the shipper. 0 keystrokes.</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step" id="update" style="--c:4">
+          <button class="card" type="button" aria-expanded="false" aria-controls="m-update">
+            <span class="kicker"><b>04</b> ShipperConnect</span>
+            <span class="ttl">Update it.</span>
+            <span class="one">Set the appointment once. Your customer’s TMS hears it from yours.</span>
+            <span class="res">Appointment synced</span>
+            <span class="pic"><img src="assets/update.webp" alt="The hand sets a large clock above a small white truck at a loading dock." draggable="false"></span>
+            <span class="exp">More</span>
+          </button>
+          <div class="more" id="m-update" hidden>
+            <div class="m-pic"><img src="assets/update.webp" alt="" loading="lazy" draggable="false"></div>
+            <div class="m-txt">
+              <p class="kicker"><b>04</b> ShipperConnect · EDI</p>
+              <h2>Update it.</h2>
+              <p class="copy">Set the appointment once, in your own TMS. Your customer’s TMS hears about it without anyone typing it a second time.</p>
+              <div class="st"><div class="l">Appointments</div><div class="t">Appointment set once</div><div class="m">Your TMS told the customer’s TMS</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step" id="track" style="--c:5">
+          <button class="card" type="button" aria-expanded="false" aria-controls="m-track">
+            <span class="kicker"><b>05</b> ShipperConnect</span>
+            <span class="ttl">Track it.</span>
+            <span class="one">Every status your team logs reaches the customer as it happens.</span>
+            <span class="res">Status sent · 214</span>
+            <span class="pic"><img src="assets/track.webp" alt="The hand plants a green map pin behind a small white truck on a mountain road." draggable="false"></span>
+            <span class="exp">More</span>
+          </button>
+          <div class="more" id="m-track" hidden>
+            <div class="m-pic"><img src="assets/track.webp" alt="" loading="lazy" draggable="false"></div>
+            <div class="m-txt">
+              <p class="kicker"><b>05</b> ShipperConnect · EDI</p>
+              <h2>Track it.</h2>
+              <p class="copy">Every status your team logs reaches the customer in real time. The “where is my truck” call never gets made.</p>
+              <div class="st"><div class="l">Tracking</div><div class="t">In transit · status sent · EDI 214</div><div class="m">The customer saw it before they could ask</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step" id="invoice" style="--c:6">
+          <button class="card" type="button" aria-expanded="false" aria-controls="m-invoice">
+            <span class="kicker"><b>06</b> ShipperConnect</span>
+            <span class="ttl">Invoice it.</span>
+            <span class="one">Delivered means billed. The invoice lands in your customer’s TMS.</span>
+            <span class="res">Invoice delivered · 210</span>
+            <span class="pic"><img src="assets/invoice.webp" alt="The hand posts an invoice into a glowing green slot as a small white truck drives away." draggable="false"></span>
+            <span class="exp">More</span>
+          </button>
+          <div class="more" id="m-invoice" hidden>
+            <div class="m-pic"><img src="assets/invoice.webp" alt="" loading="lazy" draggable="false"></div>
+            <div class="m-txt">
+              <p class="kicker"><b>06</b> ShipperConnect · EDI</p>
+              <h2>Invoice it.</h2>
+              <p class="copy">Delivered means billed. The invoice goes straight into your customer’s TMS, so getting paid stops depending on an email.</p>
+              <div class="st"><div class="l">Invoicing</div><div class="t">Invoice delivered · EDI 210</div><div class="m">In the customer’s TMS, not their inbox</div></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="step pl" id="accept" data-on-t="Tender accepted · EDI 990" data-on-m="Answered by your lane rules, 1 second later" data-off-t="Waiting on a human" data-off-m="Tender sitting in an inbox. The clock is running.">
-      <div class="pic"><img src="assets/accept.webp" alt="The hand stamps a green check mark on a load tender while a small white truck waits." loading="lazy" draggable="false"></div>
-      <div class="txt">
-        <p class="kicker"><b>02</b> ShipperConnect · EDI</p>
-        <h2>Accept it.</h2>
-        <p class="copy">The shipper sends the tender. Your lane rules answer it. No inbox to watch, no award missed because someone was at lunch.</p>
-        <div class="st"><div class="l">Tender</div><div class="t"></div><div class="m"></div></div>
+    <section class="end" id="end">
+      <h2>EDI and quoting, in one place.</h2>
+      <p class="copy">LiveQuote for spot quoting. ShipperConnect for EDI with your shippers. See both working in a short demo.</p>
+      <div class="end-cta">
+        <button class="btn big" type="button" data-demo><svg viewBox="0 0 11 12" aria-hidden="true"><path d="M0 0l11 6-11 6z"/></svg>See the product in action</button>
+        <a class="ghost big" href="https://bitfreighter.com/demo">Book a demo</a>
       </div>
-    </section>
-
-    <section class="step pr" id="receive" data-on-t="Load built in your TMS · EDI 204" data-on-m="Straight from the shipper. 0 keystrokes." data-off-t="Waiting on a human" data-off-m="Someone is retyping this load into the TMS.">
-      <div class="pic"><img src="assets/receive.webp" alt="The hand sets the last box onto a small flatbed truck." loading="lazy" draggable="false"></div>
-      <div class="txt">
-        <p class="kicker"><b>03</b> ShipperConnect · EDI</p>
-        <h2>Receive it.</h2>
-        <p class="copy">The load builds itself in your TMS, straight from the shipper's. Nobody retypes it. Nobody finds it in an email three days later.</p>
-        <div class="st"><div class="l">Order entry</div><div class="t"></div><div class="m"></div></div>
-      </div>
-    </section>
-
-    <section class="step pl" id="update" data-on-t="Appointment set once" data-on-m="Your TMS told the customer's TMS" data-off-t="Waiting on a human" data-off-m="Appointment entered here. Still to enter over there.">
-      <div class="pic"><img src="assets/update.webp" alt="The hand sets a large clock above a small white truck at a loading dock." loading="lazy" draggable="false"></div>
-      <div class="txt">
-        <p class="kicker"><b>04</b> ShipperConnect · EDI</p>
-        <h2>Update it.</h2>
-        <p class="copy">Set the appointment once, in your own TMS. Your customer's TMS hears about it without anyone typing it a second time.</p>
-        <div class="st"><div class="l">Appointments</div><div class="t"></div><div class="m"></div></div>
-      </div>
-    </section>
-
-    <section class="step pr" id="track" data-on-t="In transit · status sent · EDI 214" data-on-m="The customer saw it before they could ask" data-off-t="Waiting on a human" data-off-m="“Where is my truck?” Third call today.">
-      <div class="pic"><img src="assets/track.webp" alt="The hand plants a green map pin behind a small white truck on a mountain road." loading="lazy" draggable="false"></div>
-      <div class="txt">
-        <p class="kicker"><b>05</b> ShipperConnect · EDI</p>
-        <h2>Track it.</h2>
-        <p class="copy">Every status your team logs reaches the customer in real time. The “where is my truck” call never gets made.</p>
-        <div class="st"><div class="l">Tracking</div><div class="t"></div><div class="m"></div></div>
-      </div>
-    </section>
-
-    <section class="step pl" id="invoice" data-on-t="Invoice delivered · EDI 210" data-on-m="In the customer's TMS, not their inbox" data-off-t="Waiting on a human" data-off-m="Invoice attached to an email. Probably.">
-      <div class="pic"><img src="assets/invoice.webp" alt="The hand posts an invoice into a glowing green slot as a small white truck drives away." loading="lazy" draggable="false"></div>
-      <div class="txt">
-        <p class="kicker"><b>06</b> ShipperConnect · EDI</p>
-        <h2>Invoice it.</h2>
-        <p class="copy">Delivered means billed. The invoice goes straight into your customer's TMS, so getting paid stops depending on an email.</p>
-        <div class="st"><div class="l">Invoicing</div><div class="t"></div><div class="m"></div></div>
-      </div>
-    </section>
-
-    <!-- the grid: the cord feeds one rail, the rail opens a gate on each of the six lanes. Drawn by page.js -->
-    <section class="grid" id="grid" aria-label="A circuit between the shipper and your TMS with six lanes, one for each step. Each lane has a gate that needs a human. With Bitfreighter plugged in, one rail opens all six and the trucks leave.">
-      <p class="tally" id="tally" aria-live="polite"><b>0 of 6</b> steps running</p>
-      <svg class="circuit" id="circuit" aria-hidden="true">
-        <g id="g-static"></g>
-        <g id="g-pulses"></g>
-      </svg>
-      <div class="g-trucks" id="g-trucks" aria-hidden="true"></div>
-      <div class="tlabel" id="t-ship" aria-hidden="true">Shipper</div>
-      <div class="tlabel right" id="t-you" aria-hidden="true">Your TMS</div>
-    </section>
-
-    <section class="end" id="demo" data-on-h="That was one load." data-on-p="Quoted, accepted, built, updated, tracked and invoiced. Nobody typed it twice." data-off-h="That load is still waiting." data-off-p="Six steps, six people to chase. Plug it back in.">
-      <h2>That load is still waiting.</h2>
-      <p class="copy">Six steps, six people to chase. Plug it back in.</p>
-      <a class="btn big" href="#" id="cta">Book a demo</a>
     </section>
   </main>
 
-  <div class="switch" id="switch">
-    <span class="dot"></span>
-    <span class="lbl" id="sw-lbl">Unplugged</span>
-    <button type="button" id="sw-btn">Plug it in</button>
-  </div>
+  <!-- "See the product in action": opened by any [data-demo] button -->
+  <dialog class="dlg" id="dlg" aria-labelledby="dlg-h">
+    <button class="x" type="button" data-close aria-label="Close">×</button>
+    <p class="kicker">See the product in action</p>
+    <h2 id="dlg-h">Choose a product</h2>
+    <div class="tiles">
+      <a class="tile" href="https://www.bitfreighter.com/livequote" target="_blank" rel="noopener">
+        <span class="t-name">LiveQuote</span>
+        <span class="t-sub">Your consolidated spot board</span>
+        <span class="ui">
+          <span><i>Northline Beverage</i><em class="ok">Ready</em><b>$2,433</b></span>
+          <span><i>Summit Paper Co.</i><em>Held for review</em><b>$3,126</b></span>
+          <span><i>Harbor Foods</i><em class="ok">Won</em><b>$2,478</b></span>
+        </span>
+        <span class="t-go">Watch LiveQuote</span>
+      </a>
+      <a class="tile" href="https://www.bitfreighter.com/shipper-connect" target="_blank" rel="noopener">
+        <span class="t-name">ShipperConnect</span>
+        <span class="t-sub">EDI between your TMS and your shippers’</span>
+        <span class="ui">
+          <span><i>204 · Load tender</i><em class="ok">Received</em></span>
+          <span><i>990 · Response</i><em class="ok">Sent</em></span>
+          <span><i>214 · Shipment status</i><em class="ok">Sent</em></span>
+          <span><i>210 · Invoice</i><em class="ok">Sent</em></span>
+        </span>
+        <span class="t-go">Watch ShipperConnect</span>
+      </a>
+    </div>
+    <div class="dlg-foot">
+      <a class="btn" href="https://bitfreighter.com/demo">Book a live demo</a>
+      <button class="ghost" type="button" data-close>No thanks</button>
+    </div>
+    <p class="dlg-note">Prototype: each tile is where that product’s tour or video goes. For now they open the product pages.</p>
+  </dialog>
 
-  <p class="note">Working prototype. Copy, loads and timings are placeholders.</p>
+  <!-- the prompt that comes to the visitor, like the popups on the product and pricing pages -->
+  <aside class="prompt" id="prompt" aria-label="See the product in action">
+    <p class="p-t">LiveQuote and ShipperConnect, working.</p>
+    <div class="p-row">
+      <button class="btn" type="button" data-demo><svg viewBox="0 0 11 12" aria-hidden="true"><path d="M0 0l11 6-11 6z"/></svg>See the product in action</button>
+      <button class="ghost" type="button" data-dismiss>No thanks</button>
+    </div>
+  </aside>
+
+  <p class="note">Working prototype. Copy, loads and timings are placeholders. Other versions: <a href="?mode=interactive">the visitor plugs it in</a> · <a href="scroll/">the long scroll page</a></p>
 
   <script src="page.js"></script>
 </body>
